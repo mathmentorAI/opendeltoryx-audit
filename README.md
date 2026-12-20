@@ -2,11 +2,13 @@
 
 # OpenDeltoryx Audit
 
+[Download ZIP](https://github.com/mathmentorAI/opendeltoryx-audit/archive/refs/heads/main.zip)
+
 Check a vendor's AI answer against the exact question and sources you supplied. The local interface follows your browser’s first supported language (English or Spanish), defaulting to English. Evidence, submitted answers and raw Gate receipts keep their original language. Bring your own model, keep the full verification receipts and compare products on the same material.
 
 ## Get started
 
-Install Python 3.10+ and Git. From a terminal run the following commands.
+Install Python 3.10+ and Git. The **Download** button in the upper right downloads the latest source ZIP from GitHub. Extract it, open a terminal in the extracted folder and start at the Python command below. Git is required to install the pinned Gate dependency even when using the ZIP. To clone the repository instead, run all commands.
 
 ```bash
 git clone https://github.com/mathmentorAI/opendeltoryx-audit.git
@@ -19,10 +21,10 @@ opendeltoryx-audit
 
 On Windows use `py -m venv .venv` and activate with `.venv\Scripts\Activate.ps1`. The app opens at [127.0.0.1:8765](http://127.0.0.1:8765). Use `--no-browser` or `--port 8877` as needed.
 
-1. Open the provider button. Choose a compatible model and enter your key for this tab, or set the corresponding environment variable before launch. The Google model name is a configurable starting value. Check availability in your account.
-2. Select **Ver ejemplos** or **Nueva auditoría**. Paste each source as text, the original question and the response. Choose the expected value type and indicate if the product abstained.
-3. **Verificar con Gate** sends the inputs to your configured provider. Each call uses a real model and may incur costs. Linked repetition is enabled by default and makes a second fresh verification. You can turn it off.
-4. Inspect both checks, their evidence and any disagreement. Save the JSON receipt or print a PDF. Use **Auditar otra respuesta** to preserve the same question and sources for a different product. **Comparar** groups identical questions, ordered sources, value types and unit profiles. Check model and repetition settings before drawing conclusions.
+1. Select the gear next to **Download** to open **Auditor settings**. Choose a compatible model and enter your key for this tab, or set the corresponding environment variable before launch. The Google model name is a configurable starting value. Check availability in your account.
+2. Select **View examples** or **New audit**. Paste each source as text, the original question and the response. Choose the expected value type and indicate if the product abstained.
+3. **Verify with Gate** sends the inputs to your configured provider. Each call uses a real model and may incur costs. Linked repetition is enabled by default and makes a second fresh verification. You can turn it off.
+4. Inspect both checks, their evidence and any disagreement. Save the JSON receipt or print a PDF. Use **Audit another answer** to preserve the same question and sources for a different product. **Compare** groups identical questions, ordered sources, value types and unit profiles. Check model and repetition settings before drawing conclusions.
 
 | Provider | Key | Endpoint |
 |---|---|---|
@@ -32,6 +34,8 @@ On Windows use `py -m venv .venv` and activate with `.venv\Scripts\Activate.ps1`
 | Custom | `AUDIT_API_KEY` | `AUDIT_BASE_URL` defaults to http://127.0.0.1:11434/v1 and `AUDIT_MODEL` sets the model |
 
 A custom server must implement compatible chat completions and support the required context and output size. Loopback can run without a key. Other endpoints require HTTPS. The interface does not read .env files.
+
+**For AI vendors** links directly to the [integration guide](https://github.com/mathmentorAI/deltoryx-platform-v1/blob/main/docs/quickstart-integration.md). You can access MedCalc examples from the home screen.
 
 ## Evidence and limits
 
@@ -45,4 +49,4 @@ Single-user, trusted local machine only. Remote providers receive the submitted 
 
 Audit is available to download and evaluate free of charge using your own resources. Gate is a separate dependency under its [own license](https://github.com/mathmentorAI/deltoryx-gate/blob/a8e95106960a4cd3994d5159d7b46eaaecffb5be/LICENSE). This release does not grant production integration rights to Gate.
 
-Engineering checks only: install with `python -m pip install '.[dev]'` and run `python -m pytest`. These checks never score answers.
+Engineering checks only: install with `python -m pip install '.[dev]'` and run `python -m pytest`. Run language checks with `node --test tests/language.cjs`. These checks never score answers.

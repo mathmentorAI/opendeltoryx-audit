@@ -215,7 +215,8 @@ function render() {
       "shield",
     ) +
     '</nav><div class="actions right">' +
-    btn("settings", esc(t(prefs.provider)), "demo", "gear") +
+    `<button data-a="settings" class="icon" title="${t("Configurar el auditor")}" aria-label="${t("Configurar el auditor")}">${icon("gear")}</button>` +
+    `<a class="download" href="https://github.com/mathmentorAI/opendeltoryx-audit/archive/refs/heads/main.zip" rel="noreferrer">${icon("export", 16)}${t("Descargar")}</a>` +
     "</div>";
   $("app").innerHTML = {
     home,
@@ -770,7 +771,7 @@ function makers() {
 <div class="eyebrow">${t("Deltoryx Gate para fabricantes de IA")}</div>
 <h1>${t("No hacemos tu IA más inteligente.")}<span>${t("La ayudamos a ser más confiable.")}</span></h1>
 <p>${t("Integra Deltoryx Gate para contrastar las respuestas con sus fuentes. Si un cliente pregunta «¿cómo lo sabes?», podrás mostrarle las premisas y las operaciones que respaldan el resultado.")}</p>
-<div class="actions">${btn("examples", t("Explorar MedCalc"), "primary", "folder")}<a class="secondary" target="_blank" rel="noopener noreferrer" href="https://github.com/mathmentorAI/deltoryx-platform-v1/blob/main/docs/quickstart-integration.md">${t("Guía de integración ↗")}</a></div>
+<div class="actions"><a class="secondary" target="_blank" rel="noopener noreferrer" href="https://github.com/mathmentorAI/deltoryx-platform-v1/blob/main/docs/quickstart-integration.md">${t("Guía de integración ↗")}</a></div>
 </section><p class="independent">${t("El comprador elige sus fuentes y su modelo auditor. Usar Gate no otorga ninguna ventaja en la evaluación.")}</p>`;
 }
 document.addEventListener("input", (e) => {

@@ -130,13 +130,23 @@ nav .active {
 .right {
   margin-left: auto;
 }
-.demo {
-  border: 1px solid #dfe7ea;
-  border-radius: 30px;
-  font-size: 12px;
-  padding: 6px 12px;
-  color: #516468;
-  background: #f7f9fa;
+.bar .right {
+  flex-wrap: nowrap;
+}
+.download {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  background: var(--main);
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+.download:hover {
+  background: #3d176f;
 }
 .icon {
   padding: 9px;
@@ -566,14 +576,14 @@ dialog::backdrop {
   nav svg {
     display: block;
   }
-  .demo {
+  .download {
     padding: 5px 8px;
     font-size: 11px;
   }
   .bar .actions {
     gap: 0;
   }
-  .demo svg {
+  .download svg {
     display: none;
   }
   main {
@@ -837,7 +847,7 @@ header .brand .emblem {
     font-size: 13px;
   }
   nav svg,
-  .demo svg,
+  .download svg,
   .split {
     display: none;
   }
@@ -847,7 +857,7 @@ header .brand .emblem {
   .bar .actions {
     gap: 2px;
   }
-  .demo {
+  .download {
     padding: 6px;
   }
 }
@@ -895,7 +905,7 @@ header .brand .emblem {
   .brand {
     font-size: 16px;
   }
-  .bar .demo {
+  .bar .download {
     font-size: 10px;
   }
   .bar .icon {
@@ -963,7 +973,7 @@ details {
   .line {
     grid-template-columns: 1fr;
   }
-  .bar .demo {
+  .bar .download {
     max-width: 114px;
     white-space: normal;
   }

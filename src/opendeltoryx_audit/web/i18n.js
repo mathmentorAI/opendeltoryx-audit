@@ -7,6 +7,7 @@ const language = locale.slice(0, 2).toLowerCase();
 document.documentElement.lang = language;
 const english = Object.freeze({
   Auditorías: "Audits",
+  Descargar: "Download",
   "Error del servidor": "Server error",
   "Número o cantidad": "Number or quantity",
   Fecha: "Date",
@@ -142,7 +143,6 @@ const english = Object.freeze({
   "La ayudamos a ser más confiable.": "We help make it more trustworthy.",
   "Integra Deltoryx Gate para contrastar las respuestas con sus fuentes. Si un cliente pregunta «¿cómo lo sabes?», podrás mostrarle las premisas y las operaciones que respaldan el resultado.":
     "Integrate Deltoryx Gate to check answers against their sources. When a customer asks “How do you know?”, show them the premises and operations behind the result.",
-  "Explorar MedCalc": "Explore MedCalc",
   "Guía de integración ↗": "Integration guide ↗",
   "El comprador elige sus fuentes y su modelo auditor. Usar Gate no otorga ninguna ventaja en la evaluación.":
     "Buyers choose their sources and auditor model. Using Gate gives no advantage in the evaluation.",
