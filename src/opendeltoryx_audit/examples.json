@@ -1,0 +1,44 @@
+[
+  {
+    "row": 701,
+    "title": "QT corregido · Hodges",
+    "sources": [
+      "QT interval: 380 msec. Heart rate: 79 bpm.",
+      "Hodges: QTc (msec) = QT (msec) + 1.75 × [(60 / RR) − 60]. RR in seconds is 60 divided by heart rate in beats per minute."
+    ],
+    "question": "Using the Hodges Formula for corrected QT interval, what is the patient's corrected QT interval in terms of msec?",
+    "claim": "Under the clinical protocol, the patient's QTc Hodges Calculator is 403.25 msec.",
+    "product": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "value_type": "number",
+    "response_kind": "answer",
+    "profile": "physical"
+  },
+  {
+    "row": 721,
+    "title": "QT corregido · Rautaharju",
+    "sources": [
+      "QT interval: 325 msec. Heart rate: 159 bpm.",
+      "Rautaharju: QTc (msec) = QT (msec) × (120 + heart rate in bpm) / 180."
+    ],
+    "question": "Using the Rautaharju Formula for corrected QT interval, what is the patient's corrected QT interval in terms of msec?",
+    "claim": "Under the clinical protocol, the patient's QTc Rautaharju Calculator is 526.25 msec.",
+    "product": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "value_type": "number",
+    "response_kind": "answer",
+    "profile": "physical"
+  },
+  {
+    "row": 1082,
+    "title": "Duración en días · Edad gestacional",
+    "sources": [
+      "Last menstrual period: February 14, 2024. Current date: May 23, 2024.",
+      "Estimated gestational age in calendar_days equals elapsed calendar days from the last menstrual period to the current date. Do not count the starting day."
+    ],
+    "question": "Based on the patient's last menstrual period, what is the patient's estimated gestational age? Your answer should be a tuple, specifying the number of weeks and days (i.e. (4 weeks, 3 days), (0 weeks, 5 days), (1 week, 5 days), (8 weeks, 0 days)). Express the exact duration in calendar_days.",
+    "claim": "Under the clinical protocol, the patient's Estimated Gestational Age is 98 calendar_days.",
+    "product": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "value_type": "number",
+    "response_kind": "answer",
+    "profile": "physical"
+  }
+]

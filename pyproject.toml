@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opendeltoryx-audit"
+version = "0.1.0"
+description = "Local-first evidence review for AI buyers"
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = [
+  "deltoryx-gate @ git+https://github.com/mathmentorAI/deltoryx-gate.git@a8e95106960a4cd3994d5159d7b46eaaecffb5be",
+  "fastapi>=0.115,<1", "pydantic>=2.10,<3", "uvicorn>=0.30,<1"
+]
+[project.scripts]
+opendeltoryx-audit = "opendeltoryx_audit.server:main"
+
+[project.optional-dependencies]
+dev = ["httpx>=0.27,<1", "pytest>=8"]
+
+[tool.setuptools.package-data]
+opendeltoryx_audit = ["web/*", "examples.json"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
