@@ -58,7 +58,8 @@ const api = async (path, method = "GET", body) => {
     body: body ? JSON.stringify(body) : undefined,
   });
   const result = await response.json();
-  if (!response.ok) throw Error(result.detail || "Error del servidor");
+  if (!response.ok)
+    throw Error(localError(result.detail) || t("Error del servidor"));
   return result;
 };
 let cfg,
@@ -87,29 +88,29 @@ const select = (key, label, values, selected) =>
     )
     .join("")}</select>`;
 const types = {
-  number: "Número o cantidad",
-  date: "Fecha",
-  text: "Texto",
-  boolean: "Sí o no",
-  weekday: "Día de la semana",
-  structured: "Valor estructurado",
+  number: t("Número o cantidad"),
+  date: t("Fecha"),
+  text: t("Texto"),
+  boolean: t("Sí o no"),
+  weekday: t("Día de la semana"),
+  structured: t("Valor estructurado"),
 };
 const labels = {
-  supported: ["Con respaldo", 0],
-  refuted: ["Refutada", 1],
-  reproduced_discrepancy: ["Discrepancia reproducida", 1],
-  unconfirmed_discrepancy: ["Discrepancia por revisar", 3],
-  rounding_review: ["Revisar redondeo", 3],
-  review_required: ["Requiere revisión", 4],
+  supported: [t("Con respaldo"), 0],
+  refuted: [t("Refutada"), 1],
+  reproduced_discrepancy: [t("Discrepancia reproducida"), 1],
+  unconfirmed_discrepancy: [t("Discrepancia por revisar"), 3],
+  rounding_review: [t("Revisar redondeo"), 3],
+  review_required: [t("Requiere revisión"), 4],
 };
 function badge(row) {
   let [text, n] = row.blocked
-    ? ["Sin completar", 4]
+    ? [t("Sin completar"), 4]
     : row.category === "insufficient_evidence"
-      ? ["Falta evidencia", 3]
+      ? [t("Falta evidencia"), 3]
       : row.disposition === "ESCALATE"
-        ? ["Requiere revisión", 4]
-        : labels[row.status] || ["Sin dictamen", 4];
+        ? [t("Requiere revisión"), 4]
+        : labels[row.status] || [t("Sin dictamen"), 4];
   return (
     '<span class="pill s' +
     n +
@@ -120,7 +121,7 @@ function badge(row) {
   );
 }
 const format = (d) =>
-  new Date(d).toLocaleString("es-ES", {
+  new Date(d).toLocaleString(locale, {
     dateStyle: "short",
     timeStyle: "short",
   });
@@ -128,7 +129,9 @@ function dialog(title, content) {
   $("modal").innerHTML =
     '<div class="row"><h2>' +
     esc(title) +
-    '</h2><button class="icon" aria-label="Cerrar" data-a="close">' +
+    '</h2><button class="icon" aria-label="' +
+    t("Cerrar") +
+    '" data-a="close">' +
     icon("close") +
     "</button></div>" +
     content;
@@ -136,17 +139,23 @@ function dialog(title, content) {
 }
 function settings() {
   dialog(
-    "Configurar el auditor",
+    t("Configurar el auditor"),
     select(
       "provider",
-      "Proveedor de la LLM",
-      Object.fromEntries(Object.keys(cfg.providers).map((k) => [k, k])),
+      t("Proveedor de la LLM"),
+      Object.fromEntries(Object.keys(cfg.providers).map((k) => [k, t(k)])),
       prefs.provider,
     ) +
       '<div id="options"></div><label><input type="checkbox" id="repeat" ' +
       (prefs.repeat ? "checked" : "") +
-      '> Repetir con una derivación nueva</label><p class="tiny">La segunda verificación enlazada permite comprobar si Gate reproduce su conclusión. Puede duplicar el consumo.</p><div id="err" class="error"></div>' +
-      btn("store", "Guardar en esta pestaña", "primary spaced"),
+      "> " +
+      t("Repetir con una derivación nueva") +
+      '</label><p class="tiny">' +
+      t(
+        "La segunda verificación enlazada permite comprobar si Gate reproduce su conclusión. Puede duplicar el consumo.",
+      ) +
+      '</p><div id="err" class="error"></div>' +
+      btn("store", t("Guardar en esta pestaña"), "primary spaced"),
   );
   function update() {
     const name = $("provider").value,
@@ -154,26 +163,30 @@ function settings() {
     $("options").innerHTML =
       field(
         "model",
-        "Modelo",
+        t("Modelo"),
         name === prefs.provider ? prefs.model : info.model,
-        "Identificador del modelo",
+        t("Identificador del modelo"),
       ) +
       field(
         "key",
-        "Clave API",
+        t("Clave API"),
         "",
         info.ready
-          ? "Configurada en el servidor o no necesaria"
+          ? t("Configurada en el servidor o no necesaria")
           : name === prefs.provider && prefs.key
-            ? "Guardada en esta pestaña"
-            : "Clave del proveedor",
+            ? t("Guardada en esta pestaña")
+            : t("Clave del proveedor"),
         "password",
       ) +
       '<p class="tiny wrap">' +
       esc(info.url) +
-      '</p><p class="tiny">Solo se conserva en memoria. Si eliges un servicio externo, los textos se enviarán a ese proveedor. Configura servidores propios con AUDIT_BASE_URL al iniciar.</p>' +
+      '</p><p class="tiny">' +
+      t(
+        "Solo se conserva en memoria. Si eliges un servicio externo, los textos se enviarán a ese proveedor. Configura servidores propios con AUDIT_BASE_URL al iniciar.",
+      ) +
+      "</p>" +
       (prefs.key && name === prefs.provider
-        ? btn("clearKey", "Olvidar clave de la pestaña", "link")
+        ? btn("clearKey", t("Olvidar clave de la pestaña"), "link")
         : "");
   }
   $("provider").onchange = update;
@@ -185,19 +198,24 @@ function render() {
     "<nav>" +
     btn(
       "home",
-      "Auditorías",
+      t("Auditorías"),
       page !== "makers" && page !== "compare" ? "active" : "",
       "audit",
     ) +
-    btn("compare", "Comparar", page === "compare" ? "active" : "", "compare") +
+    btn(
+      "compare",
+      t("Comparar"),
+      page === "compare" ? "active" : "",
+      "compare",
+    ) +
     btn(
       "makers",
-      "Para fabricantes",
+      t("Para fabricantes"),
       page === "makers" ? "active" : "",
       "shield",
     ) +
     '</nav><div class="actions right">' +
-    btn("settings", esc(prefs.provider), "demo", "gear") +
+    btn("settings", esc(t(prefs.provider)), "demo", "gear") +
     "</div>";
   $("app").innerHTML = {
     home,
@@ -216,7 +234,15 @@ function go(next) {
 }
 function list(data) {
   return data.length
-    ? '<div class="panel"><div class="line labels"><span>Pregunta</span><span>Producto</span><span>Resultado de Gate</span><span class="date">Fecha</span></div>' +
+    ? '<div class="panel"><div class="line labels"><span>' +
+        t("Pregunta") +
+        "</span><span>" +
+        t("Producto") +
+        "</span><span>" +
+        t("Resultado de Gate") +
+        '</span><span class="date">' +
+        t("Fecha") +
+        "</span></div>" +
         data
           .map((x) =>
             btn(
@@ -236,24 +262,40 @@ function list(data) {
           )
           .join("") +
         "</div>"
-    : '<div class="pad panel">Todavía no hay auditorías que mostrar.</div>';
+    : '<div class="pad panel">' +
+        t("Todavía no hay auditorías que mostrar.") +
+        "</div>";
 }
 function home() {
   return (
     '<section class="hero">' +
     $("hero").innerHTML +
-    '<article><h1>¿Puedes confiar en la<br>respuesta de tu IA?</h1><p>Contrasta lo que te ha respondido con tus documentos y descubre qué puedes demostrar.</p><div class="actions">' +
-    btn("new", "Nueva auditoría", "primary", "plus") +
-    btn("examples", "Ver ejemplos", "secondary", "folder") +
+    "<article><h1>" +
+    t("¿Puedes confiar en la<br>respuesta de tu IA?") +
+    "</h1><p>" +
+    t(
+      "Contrasta lo que te ha respondido con tus documentos y descubre qué puedes demostrar.",
+    ) +
+    '</p><div class="actions">' +
+    btn("new", t("Nueva auditoría"), "primary", "plus") +
+    btn("examples", t("Ver ejemplos"), "secondary", "folder") +
     "</div></article></section>" +
     (rows.length
-      ? '<div class="row recent"><h2>Auditorías recientes</h2>' +
-        btn("history", "Ver todas", "link", "", "arrow") +
+      ? '<div class="row recent"><h2>' +
+        t("Auditorías recientes") +
+        "</h2>" +
+        btn("history", t("Ver todas"), "link", "", "arrow") +
         "</div>" +
         list(rows.slice(0, 5))
-      : '<div class="row recent"><h2>Empieza con MedCalc-Bench Verified</h2></div>' +
+      : '<div class="row recent"><h2>' +
+        t("Empieza con MedCalc-Bench Verified") +
+        "</h2></div>" +
         examples()) +
-    '<p class="tiny">Historial local en este equipo · Los resultados dependen de la interpretación del modelo y requieren revisión humana.</p>'
+    '<p class="tiny">' +
+    t(
+      "Historial local en este equipo · Los resultados dependen de la interpretación del modelo y requieren revisión humana.",
+    ) +
+    "</p>"
   );
 }
 function examples() {
@@ -264,8 +306,9 @@ function examples() {
         btn(
           "example:" + i,
           '<span class="wrap">' +
-            esc(x.title) +
-            "</span><small>Fila " +
+            esc(t(x.title)) +
+            "</span><small>" +
+            t("Fila ") +
             x.row +
             "</small>" +
             icon("next"),
@@ -273,16 +316,22 @@ function examples() {
         ),
       )
       .join("") +
-    '</div><p class="tiny">Ejemplos adaptados de los ensayos de MedCalc Verified. Las fuentes se han abreviado. Se carga solo la entrada, sin veredictos previos. Uso técnico, sin finalidad clínica.</p>'
+    '</div><p class="tiny">' +
+    t(
+      "Ejemplos adaptados de los ensayos de MedCalc Verified. Las fuentes se han abreviado. Se carga solo la entrada, sin veredictos previos. Uso técnico, sin finalidad clínica.",
+    ) +
+    "</p>"
   );
 }
 function historyView() {
   return (
-    back("home", "Inicio") +
-    '<div class="row"><h2>Mis auditorías</h2>' +
-    btn("new", "Nueva auditoría", "primary", "plus") +
+    back("home", t("Inicio")) +
+    '<div class="row"><h2>' +
+    t("Mis auditorías") +
+    "</h2>" +
+    btn("new", t("Nueva auditoría"), "primary", "plus") +
     "</div>" +
-    field("search", "Buscar por producto o pregunta", query) +
+    field("search", t("Buscar por producto o pregunta"), query) +
     '<div id="rows" class="spaced">' +
     filtered() +
     "</div>"
@@ -313,7 +362,7 @@ function start(data) {
   go("wizard");
 }
 function wizard() {
-  const steps = ["Fuentes", "Pregunta", "Respuesta"];
+  const steps = [t("Fuentes"), t("Pregunta"), t("Respuesta")];
   let content =
     step === 0
       ? form.sources
@@ -321,62 +370,68 @@ function wizard() {
             (v, i) =>
               area(
                 "src" + i,
-                "Fuente " + (i + 1),
+                t("Fuente ") + (i + 1),
                 v,
-                "Pega el texto que pudo consultar el producto…",
-              ) + (i ? btn("remove:" + i, "Quitar fuente", "link") : ""),
+                t("Pega el texto que pudo consultar el producto…"),
+              ) + (i ? btn("remove:" + i, t("Quitar fuente"), "link") : ""),
           )
           .join("") +
         (form.sources.length < 10
-          ? btn("more", "Añadir otra fuente", "link", "plus")
+          ? btn("more", t("Añadir otra fuente"), "link", "plus")
           : "")
       : step === 1
-        ? area("question", "Pregunta original", form.question) +
+        ? area("question", t("Pregunta original"), form.question) +
           select(
             "value_type",
-            "¿Qué tipo de respuesta esperabas?",
+            t("¿Qué tipo de respuesta esperabas?"),
             types,
             form.value_type,
           ) +
           select(
             "profile",
-            "Perfil de unidades",
+            t("Perfil de unidades"),
             {
-              auto: "Automático",
-              physical: "Magnitudes físicas",
-              standard: "Estándar",
-              es: "Español",
+              auto: t("Automático"),
+              physical: t("Magnitudes físicas"),
+              standard: t("Estándar"),
+              es: t("Español"),
             },
             form.profile,
           )
         : field(
             "product",
-            "Producto evaluado",
+            t("Producto evaluado"),
             form.product,
-            "Nombre o versión",
+            t("Nombre o versión"),
           ) +
-          area("claim", "Respuesta original", form.claim) +
+          area("claim", t("Respuesta original"), form.claim) +
           select(
             "response_kind",
-            "Tipo de respuesta",
+            t("Tipo de respuesta"),
             {
-              answer: "Respuesta",
-              abstention: "El producto se abstuvo de responder",
+              answer: t("Respuesta"),
+              abstention: t("El producto se abstuvo de responder"),
             },
             form.response_kind,
           ) +
           '<div class="notice wrap"><b>Auditor · ' +
-          esc(prefs.model || "Configura un modelo") +
+          esc(prefs.model || t("Configura un modelo")) +
           "</b> " +
-          btn("settings", "Cambiar", "link", "gear") +
-          "<br>Se enviarán las fuentes, pregunta y respuesta a " +
+          btn("settings", t("Cambiar"), "link", "gear") +
+          "<br>" +
+          t("Se enviarán las fuentes, pregunta y respuesta a ") +
           esc(cfg.providers[prefs.provider].url) +
           ". " +
-          (prefs.repeat ? "Dos verificaciones enlazadas" : "Una verificación") +
-          " con tu cuenta. Puede generar cargos. Los textos y recibos se guardan en este equipo.</div>";
+          (prefs.repeat
+            ? t("Dos verificaciones enlazadas")
+            : t("Una verificación")) +
+          t(
+            " con tu cuenta. Puede generar cargos. Los textos y recibos se guardan en este equipo.",
+          ) +
+          "</div>";
   return (
     '<div class="narrow">' +
-    back("home", "Inicio") +
+    back("home", t("Inicio")) +
     '<div class="row">' +
     steps
       .map(
@@ -392,27 +447,34 @@ function wizard() {
       .join('<div class="rule"></div>') +
     '</div><div class="panel spaced"><div class="pad"><h1>' +
     [
-      "¿Qué información tenía la IA?",
-      "¿Qué le preguntaste?",
-      "¿Qué te respondió?",
+      t("¿Qué información tenía la IA?"),
+      t("¿Qué le preguntaste?"),
+      t("¿Qué te respondió?"),
     ][step] +
     "</h1>" +
     (form.row
-      ? "<p>Basado en MedCalc Verified · Fila " +
+      ? "<p>" +
+        t("Basado en MedCalc Verified · Fila ") +
         form.row +
-        " · Texto adaptado</p>"
+        " · " +
+        t("Texto adaptado") +
+        "</p>"
       : "") +
     content +
     (step === 0
-      ? '<p class="tiny">Usa texto sin información sensible. El historial local no está cifrado.</p>'
+      ? '<p class="tiny">' +
+        t(
+          "Usa texto sin información sensible. El historial local no está cifrado.",
+        ) +
+        "</p>"
       : "") +
     '<div class="error" id="err" role="alert"></div></div><div class="row foot">' +
     (step
-      ? btn("prev", "Atrás", "link", "back")
-      : btn("examples", "Ejemplos", "link", "folder")) +
+      ? btn("prev", t("Atrás"), "link", "back")
+      : btn("examples", t("Ejemplos"), "link", "folder")) +
     btn(
       "next",
-      step < 2 ? "Continuar" : "Verificar con Gate",
+      step < 2 ? t("Continuar") : t("Verificar con Gate"),
       "primary",
       "",
       "arrow",
@@ -421,7 +483,15 @@ function wizard() {
   );
 }
 function waiting() {
-  return '<div role="status" class="pitch"><progress></progress><h2>Gate está revisando las fuentes y la respuesta</h2><p>El modelo está construyendo una derivación nueva. El proceso puede tardar varios minutos. Mantén esta pestaña abierta.</p></div>';
+  return (
+    '<div role="status" class="pitch"><progress></progress><h2>' +
+    t("Gate está revisando las fuentes y la respuesta") +
+    "</h2><p>" +
+    t(
+      "El modelo está construyendo una derivación nueva. El proceso puede tardar varios minutos. Mantén esta pestaña abierta.",
+    ) +
+    "</p></div>"
+  );
 }
 async function submit() {
   if (!prefs.model || (!prefs.key && !cfg.providers[prefs.provider].ready))
@@ -449,15 +519,21 @@ function compare() {
   if (!groups.has(activeGroup)) activeGroup = rows[0]?.group;
   let data = groups.get(activeGroup) || [];
   return (
-    '<div class="row"><h1 style="font-size:32px">Comparar productos</h1>' +
+    '<div class="row"><h1 style="font-size:32px">' +
+    t("Comparar productos") +
+    "</h1>" +
     (data.length
-      ? btn("print", "Exportar PDF", "secondary noprint", "export")
+      ? btn("print", t("Exportar PDF"), "secondary noprint", "export")
       : "") +
-    "</div><p>Se agrupan las respuestas con la misma pregunta, fuentes, tipo de objetivo y perfil de unidades. Comprueba también el modelo auditor.</p>" +
+    "</div><p>" +
+    t(
+      "Se agrupan las respuestas con la misma pregunta, fuentes, tipo de objetivo y perfil de unidades. Comprueba también el modelo auditor.",
+    ) +
+    "</p>" +
     (data.length
       ? select(
           "group",
-          "Escenario",
+          t("Escenario"),
           Object.fromEntries(
             [...groups].map(([key, v]) => [
               key,
@@ -477,26 +553,36 @@ function compare() {
               '</b><p class="tiny">' +
               format(x.created) +
               " · " +
-              esc(x.config.provider + " / " + x.config.model) +
+              esc(t(x.config.provider) + " / " + x.config.model) +
               " · " +
-              (x.config.repeat ? "Con repetición" : "Sin repetición") +
+              (x.config.repeat ? t("Con repetición") : t("Sin repetición")) +
               "</p></div>" +
               badge(x) +
-              btn("open:" + x.id, "Ver detalle", "link noprint", "", "next") +
+              btn(
+                "open:" + x.id,
+                t("Ver detalle"),
+                "link noprint",
+                "",
+                "next",
+              ) +
               "</div>",
           )
           .join("") +
         btn(
           "reuse:" + data[0].id,
-          "Añadir otra respuesta",
+          t("Añadir otra respuesta"),
           "primary noprint",
           "plus",
         ) +
         "</div>"
       : '<div class="spaced">' +
-        btn("new", "Crear la primera auditoría", "primary") +
+        btn("new", t("Crear la primera auditoría"), "primary") +
         "</div>") +
-    "<p>Los fallos del auditor o del proveedor no califican al producto evaluado.</p>"
+    "<p>" +
+    t(
+      "Los fallos del auditor o del proveedor no califican al producto evaluado.",
+    ) +
+    "</p>"
   );
 }
 
@@ -514,13 +600,36 @@ const fold = (title, body) =>
   "</details>";
 const pretty = (obj) =>
   '<pre class="quote">' + esc(JSON.stringify(obj, null, 2)) + "</pre>";
+function summaryText(d) {
+  if (language === "es")
+    return d.human_summary || t("Consulta el recibo para ver los detalles.");
+  if (d.escalation_category === "insufficient_evidence")
+    return "The available evidence is insufficient to settle the claim.";
+  if (d.disposition === "ESCALATE")
+    return "Gate requested review. See the receipt for details.";
+  return (
+    {
+      supported: "The derivation supports the answer under the cited premises.",
+      refuted:
+        "The derivation contradicts the answer under the cited premises.",
+      reproduced_discrepancy:
+        "A linked check reproduced the discrepancy. Review the evidence before using the alternative.",
+      unconfirmed_discrepancy:
+        "Gate found a discrepancy that has not been independently reproduced.",
+      rounding_review:
+        "The difference may be due to rounding. Check the requested precision.",
+    }[d.answer_resolution?.status] ||
+    "Review the evidence and the original Gate receipt."
+  );
+}
 function receiptView(r, i) {
   let d = r.decision.payload,
     v = r.verification.payload,
     o = d.objective_resolution || {},
     cert = o.certificate;
   return (
-    '<div class="panel pad spaced wrap"><div class="row"><h2>Verificación ' +
+    '<div class="panel pad spaced wrap"><div class="row"><h2>' +
+    t("Verificación ") +
     (i + 1) +
     "</h2>" +
     badge({
@@ -530,7 +639,7 @@ function receiptView(r, i) {
       blocked: d.escalation_category === "infrastructure_error",
     }) +
     "</div><p>" +
-    esc(d.human_summary || "Consulta el recibo para ver los detalles.") +
+    esc(summaryText(d)) +
     "</p>" +
     '<p class="tiny">' +
     esc(
@@ -546,7 +655,8 @@ function receiptView(r, i) {
     ) +
     "</p>" +
     (cert
-      ? '<div class="notice"><b>Conclusión reproducida para revisión · Grado ' +
+      ? '<div class="notice"><b>' +
+        t("Conclusión reproducida para revisión · Grado ") +
         esc(cert.grade) +
         "</b>" +
         pretty(cert.answer) +
@@ -555,20 +665,22 @@ function receiptView(r, i) {
     (v.goals || [])
       .map(
         (g, j) =>
-          '<div class="box spaced"><b>Objetivo ' +
+          '<div class="box spaced"><b>' +
+          t("Objetivo ") +
           (j + 1) +
           " · " +
           esc(g.formal_comparison) +
           "</b><p>" +
           esc(g.target?.original_quote || "") +
-          '</p><p class="tiny">Grado ' +
+          '</p><p class="tiny">' +
+          t("Grado ") +
           esc(g.reliability?.grade || "—") +
           " · " +
           esc(g.proof_verdict || "") +
           "</p>" +
           (g.conclusion
             ? quote(
-                "Conclusión de esta derivación",
+                t("Conclusión de esta derivación"),
                 g.conclusion.value !== undefined
                   ? JSON.stringify(g.conclusion.value) +
                       " " +
@@ -577,15 +689,15 @@ function receiptView(r, i) {
               )
             : "") +
           fold(
-            "Premisas, reglas y operaciones",
+            t("Premisas, reglas y operaciones"),
             pretty(g.proof || g.verified_steps || {}),
           ) +
-          fold("Condiciones y supuestos", pretty(g.assumptions || [])) +
+          fold(t("Condiciones y supuestos"), pretty(g.assumptions || [])) +
           "</div>",
       )
       .join("") +
     fold(
-      "Motivos y obligaciones",
+      t("Motivos y obligaciones"),
       pretty({
         reasons: d.reasons,
         issues: v.issues,
@@ -593,7 +705,7 @@ function receiptView(r, i) {
         confidence_interval: d.confidence_interval,
       }),
     ) +
-    fold("Recibo de Gate y propuestas del modelo", pretty(r)) +
+    fold(t("Recibo de Gate y propuestas del modelo"), pretty(r)) +
     "</div>"
   );
 }
@@ -605,13 +717,13 @@ function detail() {
     back(
       origin,
       origin === "compare"
-        ? "Comparar"
+        ? t("Comparar")
         : origin === "history"
-          ? "Historial"
-          : "Inicio",
+          ? t("Historial")
+          : t("Inicio"),
     ) +
     '<div class="actions">' +
-    btn("json", "Recibo JSON", "link", "export") +
+    btn("json", t("Recibo JSON"), "link", "export") +
     btn("print", "PDF", "link", "export") +
     '</div></div><div class="panel pad"><div class="eyebrow">OpenDeltoryx Audit · ' +
     format(x.created) +
@@ -620,38 +732,46 @@ function detail() {
     "</h2><p>" +
     esc(ev.question) +
     "</p>" +
-    quote("Respuesta original", ev.claim) +
+    quote(t("Respuesta original"), ev.claim) +
     '<div class="spaced">' +
     ev.sources
       .map((v, i) =>
-        fold("Fuente " + (i + 1), '<div class="quote">' + esc(v) + "</div>"),
+        fold(t("Fuente ") + (i + 1), '<div class="quote">' + esc(v) + "</div>"),
       )
       .join("") +
     '</div><p class="tiny">' +
-    esc(x.config.provider + " · " + x.config.model + " · " + x.config.prompt) +
+    esc(
+      t(x.config.provider) + " · " + x.config.model + " · " + x.config.prompt,
+    ) +
     "</p>" +
     (x.blocked
-      ? '<div class="notice error">Auditoría incompleta. ' +
-        esc(x.blocked) +
-        " No se atribuye al producto.</div>"
+      ? '<div class="notice error">' +
+        t("Auditoría incompleta. ") +
+        esc(localError(x.blocked)) +
+        t(" No se atribuye al producto.") +
+        "</div>"
       : "") +
     "</div>" +
     x.receipts.map(receiptView).join("") +
-    '<p class="tiny">El modelo interpreta las fuentes. Revisa las condiciones y las discrepancias antes de tomar decisiones. Gate no autoriza acciones.</p><div class="actions spaced noprint">' +
-    btn("reuse:" + x.id, "Auditar otra respuesta", "primary", "plus") +
-    btn("retry", "Repetir", "secondary") +
-    btn("delete", "Eliminar", "link") +
+    '<p class="tiny">' +
+    t(
+      "El modelo interpreta las fuentes. Revisa las condiciones y las discrepancias antes de tomar decisiones. Gate no autoriza acciones.",
+    ) +
+    '</p><div class="actions spaced noprint">' +
+    btn("reuse:" + x.id, t("Auditar otra respuesta"), "primary", "plus") +
+    btn("retry", t("Repetir"), "secondary") +
+    btn("delete", t("Eliminar"), "link") +
     "</div></div>"
   );
 }
 function makers() {
   return `<section class="pitch">
 <img src="${brandSource}" alt="Deltoryx">
-<div class="eyebrow">Deltoryx Gate para fabricantes de IA</div>
-<h1>No hacemos tu IA más inteligente.<span>La ayudamos a ser más confiable.</span></h1>
-<p>Integra Deltoryx Gate para contrastar las respuestas con sus fuentes. Si un cliente pregunta «¿cómo lo sabes?», podrás mostrarle las premisas y las operaciones que respaldan el resultado.</p>
-<div class="actions">${btn("examples", "Explorar MedCalc", "primary", "folder")}<a class="secondary" target="_blank" rel="noopener noreferrer" href="https://github.com/mathmentorAI/deltoryx-platform-v1/blob/main/docs/quickstart-integration.md">Guía de integración ↗</a></div>
-</section><p class="independent">El comprador elige sus fuentes y su modelo auditor. Usar Gate no otorga ninguna ventaja en la evaluación.</p>`;
+<div class="eyebrow">${t("Deltoryx Gate para fabricantes de IA")}</div>
+<h1>${t("No hacemos tu IA más inteligente.")}<span>${t("La ayudamos a ser más confiable.")}</span></h1>
+<p>${t("Integra Deltoryx Gate para contrastar las respuestas con sus fuentes. Si un cliente pregunta «¿cómo lo sabes?», podrás mostrarle las premisas y las operaciones que respaldan el resultado.")}</p>
+<div class="actions">${btn("examples", t("Explorar MedCalc"), "primary", "folder")}<a class="secondary" target="_blank" rel="noopener noreferrer" href="https://github.com/mathmentorAI/deltoryx-platform-v1/blob/main/docs/quickstart-integration.md">${t("Guía de integración ↗")}</a></div>
+</section><p class="independent">${t("El comprador elige sus fuentes y su modelo auditor. Usar Gate no otorga ninguna ventaja en la evaluación.")}</p>`;
 }
 document.addEventListener("input", (e) => {
   let k = e.target.id;
@@ -696,11 +816,11 @@ document.addEventListener("click", async (e) => {
     if (a === "clearKey") {
       prefs.key = "";
       $("key").value = "";
-      $("key").placeholder = "Clave del proveedor";
+      $("key").placeholder = t("Clave del proveedor");
     }
     if (a === "store") {
       if (!$("model").value.trim()) {
-        $("err").textContent = "Escribe el identificador de tu modelo.";
+        $("err").textContent = t("Escribe el identificador de tu modelo.");
         return;
       }
       prefs.key =
@@ -737,7 +857,7 @@ document.addEventListener("click", async (e) => {
         step
       ];
       if (values.some((v) => !v.trim())) {
-        $("err").textContent = "Completa los campos antes de continuar.";
+        $("err").textContent = t("Completa los campos antes de continuar.");
         return;
       }
       if (step < 2) {
@@ -759,10 +879,12 @@ document.addEventListener("click", async (e) => {
     if (a === "retry") start(current.evidence);
     if (a === "delete")
       dialog(
-        "¿Eliminar la auditoría?",
-        '<p>Se borrará del historial local, incluidos sus recibos.</p><div class="actions spaced">' +
-          btn("close", "Cancelar", "secondary") +
-          btn("confirm", "Eliminar", "primary") +
+        t("¿Eliminar la auditoría?"),
+        "<p>" +
+          t("Se borrará del historial local, incluidos sus recibos.") +
+          '</p><div class="actions spaced">' +
+          btn("close", t("Cancelar"), "secondary") +
+          btn("confirm", t("Eliminar"), "primary") +
           "</div>",
       );
     if (a === "confirm") {
@@ -785,13 +907,13 @@ document.addEventListener("click", async (e) => {
       setTimeout(() => URL.revokeObjectURL(link.href), 1000);
     }
   } catch (err) {
-    dialog("No se pudo completar", "<p>" + esc(err.message) + "</p>");
+    dialog(t("No se pudo completar"), "<p>" + esc(err.message) + "</p>");
   }
 });
 let printOpen = [];
 window.onbeforeprint = () => {
   printOpen = [...document.querySelectorAll("details:not([open])")].filter(
-    (d) => d.querySelector("summary").textContent.startsWith("Fuente "),
+    (d) => d.querySelector("summary").textContent.startsWith(t("Fuente ")),
   );
   printOpen.forEach((d) => (d.open = true));
 };
@@ -807,6 +929,7 @@ async function init() {
   render();
 }
 init().catch(() => {
-  $("app").textContent =
-    "No hay conexión con el servidor local de Audit. Inícialo y recarga esta página.";
+  $("app").textContent = t(
+    "No hay conexión con el servidor local de Audit. Inícialo y recarga esta página.",
+  );
 });

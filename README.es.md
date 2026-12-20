@@ -2,7 +2,7 @@
 
 # OpenDeltoryx Audit
 
-Contrasta la respuesta de un proveedor de IA con la pregunta y las fuentes que le entregaste. La interfaz en español se ejecuta en tu ordenador. Usa tu modelo, conserva los recibos de verificación y compara productos con el mismo material.
+Contrasta la respuesta de un proveedor de IA con la pregunta y las fuentes que le entregaste. La interfaz local usa el primer idioma compatible del navegador (español o inglés) y, si no hay ninguno, inglés. Las fuentes, respuestas y recibos originales de Gate mantienen su idioma. Usa tu modelo, conserva los recibos de verificación y compara productos con el mismo material.
 
 ## Primeros pasos
 

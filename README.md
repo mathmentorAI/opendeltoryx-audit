@@ -2,7 +2,7 @@
 
 # OpenDeltoryx Audit
 
-Check a vendor's AI answer against the exact question and sources you supplied. The Spanish interface runs on your computer. Bring your own model, keep the full verification receipts and compare products on the same material.
+Check a vendor's AI answer against the exact question and sources you supplied. The local interface follows your browser’s first supported language (English or Spanish), defaulting to English. Evidence, submitted answers and raw Gate receipts keep their original language. Bring your own model, keep the full verification receipts and compare products on the same material.
 
 ## Get started
 

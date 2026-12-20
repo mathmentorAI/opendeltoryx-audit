@@ -1,0 +1,194 @@
+// Match the first supported browser preference. Receipts and submitted text stay verbatim.
+const locale =
+  [...(navigator.languages || []), navigator.language].find((lang) =>
+    /^(es|en)(-|$)/i.test(lang),
+  ) || "en";
+const language = locale.slice(0, 2).toLowerCase();
+document.documentElement.lang = language;
+const english = Object.freeze({
+  Auditorías: "Audits",
+  "Error del servidor": "Server error",
+  "Número o cantidad": "Number or quantity",
+  Fecha: "Date",
+  Texto: "Text",
+  "Sí o no": "Yes or no",
+  "Día de la semana": "Day of the week",
+  "Valor estructurado": "Structured value",
+  "Con respaldo": "Supported",
+  Refutada: "Refuted",
+  "Discrepancia reproducida": "Discrepancy reproduced",
+  "Discrepancia por revisar": "Review discrepancy",
+  "Revisar redondeo": "Review rounding",
+  "Requiere revisión": "Review required",
+  "Sin completar": "Incomplete",
+  "Falta evidencia": "Insufficient evidence",
+  "Sin dictamen": "No verdict",
+  Cerrar: "Close",
+  "Configurar el auditor": "Auditor settings",
+  "Proveedor de la LLM": "Model provider",
+  "Repetir con una derivación nueva": "Repeat with a fresh derivation",
+  "La segunda verificación enlazada permite comprobar si Gate reproduce su conclusión. Puede duplicar el consumo.":
+    "A second linked check tests whether Gate can reproduce its conclusion. It may double usage.",
+  "Guardar en esta pestaña": "Save for this tab",
+  Modelo: "Model",
+  "Identificador del modelo": "Model ID",
+  "Clave API": "API key",
+  "Configurada en el servidor o no necesaria":
+    "Configured on the server or not required",
+  "Guardada en esta pestaña": "Saved in this tab",
+  "Clave del proveedor": "Provider key",
+  "Solo se conserva en memoria. Si eliges un servicio externo, los textos se enviarán a ese proveedor. Configura servidores propios con AUDIT_BASE_URL al iniciar.":
+    "The key stays in memory. External providers receive the submitted text. Set AUDIT_BASE_URL at startup to use your own server.",
+  "Olvidar clave de la pestaña": "Forget key for this tab",
+  Comparar: "Compare",
+  "Para fabricantes": "For AI vendors",
+  Pregunta: "Question",
+  Producto: "Product",
+  "Resultado de Gate": "Gate assessment",
+  "Todavía no hay auditorías que mostrar.": "No audits to show yet.",
+  "¿Puedes confiar en la<br>respuesta de tu IA?":
+    "Can you trust your<br>AI’s answer?",
+  "Contrasta lo que te ha respondido con tus documentos y descubre qué puedes demostrar.":
+    "Check the answer against your documents and see what the evidence supports.",
+  "Nueva auditoría": "New audit",
+  "Ver ejemplos": "View examples",
+  "Auditorías recientes": "Recent audits",
+  "Ver todas": "View all",
+  "Empieza con MedCalc-Bench Verified": "Start with MedCalc-Bench Verified",
+  "Historial local en este equipo · Los resultados dependen de la interpretación del modelo y requieren revisión humana.":
+    "History is stored on this device. Results depend on the model’s interpretation and require human review.",
+  "Fila ": "Row ",
+  "Ejemplos adaptados de los ensayos de MedCalc Verified. Las fuentes se han abreviado. Se carga solo la entrada, sin veredictos previos. Uso técnico, sin finalidad clínica.":
+    "Adapted from MedCalc Verified tests with abbreviated sources. Only inputs are loaded. No prior verdicts are included. For technical evaluation only, not for clinical use.",
+  Inicio: "Home",
+  "Mis auditorías": "My audits",
+  "Buscar por producto o pregunta": "Search by product or question",
+  Fuentes: "Sources",
+  Respuesta: "Answer",
+  "Fuente ": "Source ",
+  "Pega el texto que pudo consultar el producto…":
+    "Paste the text available to the product…",
+  "Quitar fuente": "Remove source",
+  "Añadir otra fuente": "Add another source",
+  "Pregunta original": "Original question",
+  "¿Qué tipo de respuesta esperabas?": "What type of answer did you expect?",
+  "Perfil de unidades": "Unit profile",
+  Automático: "Automatic",
+  "Magnitudes físicas": "Physical quantities",
+  Estándar: "Standard",
+  Español: "Spanish",
+  "Producto evaluado": "Product under review",
+  "Nombre o versión": "Name or version",
+  "Respuesta original": "Original answer",
+  "Tipo de respuesta": "Answer type",
+  "El producto se abstuvo de responder": "The product declined to answer",
+  "Configura un modelo": "Set up a model",
+  Cambiar: "Change",
+  "Se enviarán las fuentes, pregunta y respuesta a ":
+    "Sources, question and answer will be sent to ",
+  "Dos verificaciones enlazadas": "Two linked checks",
+  "Una verificación": "One check",
+  " con tu cuenta. Puede generar cargos. Los textos y recibos se guardan en este equipo.":
+    " using your account. Charges may apply. Text and receipts are saved on this device.",
+  "¿Qué información tenía la IA?": "What information did the AI have?",
+  "¿Qué le preguntaste?": "What did you ask?",
+  "¿Qué te respondió?": "How did it answer?",
+  "Basado en MedCalc Verified · Fila ": "Based on MedCalc Verified · Row ",
+  "Texto adaptado": "Adapted text",
+  "Usa texto sin información sensible. El historial local no está cifrado.":
+    "Avoid sensitive information. Local history is not encrypted.",
+  Atrás: "Back",
+  Ejemplos: "Examples",
+  Continuar: "Continue",
+  "Verificar con Gate": "Verify with Gate",
+  "Gate está revisando las fuentes y la respuesta":
+    "Gate is checking the sources and the answer",
+  "El modelo está construyendo una derivación nueva. El proceso puede tardar varios minutos. Mantén esta pestaña abierta.":
+    "The model is building a fresh derivation. This can take several minutes. Keep this tab open.",
+  "Comparar productos": "Compare products",
+  "Exportar PDF": "Export PDF",
+  "Se agrupan las respuestas con la misma pregunta, fuentes, tipo de objetivo y perfil de unidades. Comprueba también el modelo auditor.":
+    "Answers are grouped by question, sources, expected value type and unit profile. Check the auditor model too.",
+  Escenario: "Scenario",
+  "Con repetición": "With repeat",
+  "Sin repetición": "Single check",
+  "Ver detalle": "View details",
+  "Añadir otra respuesta": "Add another answer",
+  "Crear la primera auditoría": "Start your first audit",
+  "Los fallos del auditor o del proveedor no califican al producto evaluado.":
+    "Auditor or provider failures do not count against the product under review.",
+  "Verificación ": "Verification ",
+  "Consulta el recibo para ver los detalles.": "See the receipt for details.",
+  "Conclusión reproducida para revisión · Grado ":
+    "Reproduced conclusion for review · Grade ",
+  "Objetivo ": "Goal ",
+  "Grado ": "Grade ",
+  "Conclusión de esta derivación": "Conclusion of this derivation",
+  "Premisas, reglas y operaciones": "Premises, rules and operations",
+  "Condiciones y supuestos": "Conditions and assumptions",
+  "Motivos y obligaciones": "Reasons and obligations",
+  "Recibo de Gate y propuestas del modelo": "Gate receipt and model proposals",
+  Historial: "History",
+  "Recibo JSON": "JSON receipt",
+  "Auditoría incompleta. ": "Incomplete audit. ",
+  " No se atribuye al producto.": " This is not attributed to the product.",
+  "El modelo interpreta las fuentes. Revisa las condiciones y las discrepancias antes de tomar decisiones. Gate no autoriza acciones.":
+    "The model interprets the sources. Review the conditions and any discrepancies before making decisions. Gate does not authorize actions.",
+  "Auditar otra respuesta": "Audit another answer",
+  Repetir: "Repeat",
+  Eliminar: "Delete",
+  "Deltoryx Gate para fabricantes de IA": "Deltoryx Gate for AI vendors",
+  "No hacemos tu IA más inteligente.": "We don’t make your AI smarter.",
+  "La ayudamos a ser más confiable.": "We help make it more trustworthy.",
+  "Integra Deltoryx Gate para contrastar las respuestas con sus fuentes. Si un cliente pregunta «¿cómo lo sabes?», podrás mostrarle las premisas y las operaciones que respaldan el resultado.":
+    "Integrate Deltoryx Gate to check answers against their sources. When a customer asks “How do you know?”, show them the premises and operations behind the result.",
+  "Explorar MedCalc": "Explore MedCalc",
+  "Guía de integración ↗": "Integration guide ↗",
+  "El comprador elige sus fuentes y su modelo auditor. Usar Gate no otorga ninguna ventaja en la evaluación.":
+    "Buyers choose their sources and auditor model. Using Gate gives no advantage in the evaluation.",
+  "Escribe el identificador de tu modelo.": "Enter your model ID.",
+  "Completa los campos antes de continuar.":
+    "Complete the fields before continuing.",
+  "¿Eliminar la auditoría?": "Delete this audit?",
+  "Se borrará del historial local, incluidos sus recibos.":
+    "This will remove the audit and its receipts from local history.",
+  Cancelar: "Cancel",
+  "No se pudo completar": "Unable to complete the request",
+  "No hay conexión con el servidor local de Audit. Inícialo y recarga esta página.":
+    "Cannot connect to the local Audit server. Start it and reload this page.",
+  "Servidor propio": "Custom server",
+  "QT corregido · Hodges": "Corrected QT · Hodges",
+  "QT corregido · Rautaharju": "Corrected QT · Rautaharju",
+  "Duración en días · Edad gestacional": "Gestational age in days",
+  "La versión de Gate instalada no coincide con la requerida.":
+    "The installed Gate version does not match the required version.",
+  "Proveedor desconocido.": "Unknown provider.",
+  "Usa una URL HTTPS sin credenciales o un servidor local.":
+    "Use an HTTPS URL without credentials or a local server.",
+  "Configura la clave del proveedor antes de auditar.":
+    "Set the provider key before starting an audit.",
+  "El proveedor devolvió la clave en el recibo. Se descartó por privacidad.":
+    "The provider returned the key in the receipt. The receipt was discarded for privacy.",
+  "Proveedor inaccesible. Revisa la clave, el modelo y la conexión.":
+    "Provider unavailable. Check your key, model and connection.",
+  "Capacidad insuficiente para ejecutar la prueba.":
+    "Insufficient capacity to run the check.",
+  "Sesión no válida. Recarga la página.": "Invalid session. Reload the page.",
+  "Revisa los campos obligatorios y la longitud de los textos.":
+    "Check required fields and text lengths.",
+  "Auditoría no encontrada.": "Audit not found.",
+  "Ya hay una auditoría en curso.": "An audit is already running.",
+  "Error de ejecución: ": "Execution error: ",
+});
+function t(source) {
+  return language === "en" && Object.hasOwn(english, source)
+    ? english[source]
+    : source;
+}
+function localError(message) {
+  const prefix = "Error de ejecución: ";
+  return message?.startsWith(prefix)
+    ? t(prefix) + message.slice(prefix.length)
+    : t(message);
+}
+document.title = "OpenDeltoryx Audit · " + t("Auditorías");
