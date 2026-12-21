@@ -36,7 +36,7 @@ function recoverySection() {
     ["days", t("Días de actividad al mes"), 20, 1, 31],
   ];
   return `<section class="recovery panel" id="recovery" aria-labelledby="recovery-title">
-    <div class="eyebrow">${t("Simulador")} · CAIR / Cost of AI Recovery</div>
+    <div class="eyebrow">${t("El coste oculto de la IA")}</div>
     <h2 id="recovery-title">${t("¿Cuánto cuesta que los agentes de IA actúen más rápido de lo que puedes verificar?")}</h2>
     <p>${t("Tu agente de IA envía presupuestos con una tarifa equivocada. Cambiar la tarifa lleva un minuto. ¿Cuánto cuesta localizar los presupuestos enviados, rehacerlos y avisar a cada cliente?")}</p>
     <div class="recovery-grid">

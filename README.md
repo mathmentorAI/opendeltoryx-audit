@@ -16,7 +16,7 @@ Choose the questions that matter to your business, supply the documents availabl
 
 1. **Problem.** AI products are changing the world. But how much can we trust their understanding for answers and actions?
 2. **Solution.** As AI speeds up our work, we need to scale verification to keep pace.
-3. **OpenDeltoryx Audit.** Review an AI answer or proposed action and see how well your sources support it. Open **My audits** for the full history or **Compare** to view the same scenario across products.
+3. **OpenDeltoryx Audit.** Review an AI answer or proposed action and see how well your sources support it. Select **Audits** to search your local history or **Compare** to review the same scenario across products. Select the OpenDeltoryx Audit logo to return home.
 
 To review a proposed action, paste the agent’s recommendation as the original answer and include the policy or terms that govern it among your sources. Audit checks the evidence for the recommendation. It cannot execute or approve the action.
 
@@ -26,7 +26,9 @@ Open the **Examples** menu and select a case to read it on its own page. The sev
 
 Choose **Open in auditor** to load the sources, question and proposed answer. You can edit them before verification. Only the audit inputs go into the wizard. Reading a story does not call the model or generate a verdict.
 
-## What does it cost when AI agents act faster than you can verify?
+## The hidden cost of AI
+
+**What does it cost when AI agents act faster than you can verify?**
 
 An AI agent can send hundreds of quotes before anyone spots an outdated price. Updating the price is only the first step. Someone must also find the affected quotes, reissue them and notify customers.
 

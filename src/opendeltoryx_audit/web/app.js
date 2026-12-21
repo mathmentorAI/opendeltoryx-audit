@@ -193,11 +193,11 @@ function settings() {
   update();
 }
 function render() {
-  (($("bar").innerHTML =
+  $("bar").innerHTML =
     btn("home", logo + "OpenDeltoryx<span>Audit</span>", "brand") +
     "<nav>" +
     btn(
-      "home",
+      "history",
       t("Auditorías"),
       !["makers", "compare", "examples"].includes(page) ? "active" : "",
       "audit",
@@ -207,23 +207,23 @@ function render() {
       t("Ejemplos"),
       page === "examples" ? "active" : "",
       "folder",
-    )),
+    ) +
     btn(
       "compare",
       t("Comparar"),
       page === "compare" ? "active" : "",
       "compare",
     ) +
-      btn(
-        "makers",
-        t("Para fabricantes"),
-        page === "makers" ? "active" : "",
-        "shield",
-      ) +
-      '</nav><div class="actions right">' +
-      `<button data-a="settings" class="icon" title="${t("Configurar el auditor")}" aria-label="${t("Configurar el auditor")}">${icon("gear")}</button>` +
-      `<a class="download" href="https://github.com/mathmentorAI/opendeltoryx-audit/archive/refs/heads/main.zip" rel="noreferrer">${icon("export", 16)}${t("Descargar")}</a>` +
-      "</div>");
+    btn(
+      "makers",
+      t("Para fabricantes"),
+      page === "makers" ? "active" : "",
+      "shield",
+    ) +
+    '</nav><div class="actions right">' +
+    `<button data-a="settings" class="icon" title="${t("Configurar el auditor")}" aria-label="${t("Configurar el auditor")}">${icon("gear")}</button>` +
+    `<a class="download" href="https://github.com/mathmentorAI/opendeltoryx-audit/archive/refs/heads/main.zip" rel="noreferrer">${icon("export", 16)}${t("Descargar")}</a>` +
+    "</div>";
   $("app").innerHTML = {
     home,
     examples: storyPage,
@@ -303,10 +303,7 @@ function howItWorks() {
     ],
   ];
   return `<section aria-labelledby="how-title">
-    <div class="row how-heading">
-      <h2 id="how-title">${t("Cómo funciona")}</h2>
-      ${btn("history", t("Mis auditorías"), "link", "", "arrow")}
-    </div>
+    <h2 class="how-heading" id="how-title">${t("Cómo funciona")}</h2>
     <ol class="panel how-steps">
       ${steps
         .map(
@@ -390,7 +387,7 @@ function historyView() {
   return (
     back("home", t("Inicio")) +
     '<div class="row"><h2>' +
-    t("Mis auditorías") +
+    t("Auditorías") +
     "</h2>" +
     btn("new", t("Nueva auditoría"), "primary", "plus") +
     "</div>" +

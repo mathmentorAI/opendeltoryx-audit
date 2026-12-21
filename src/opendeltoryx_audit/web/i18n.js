@@ -26,7 +26,7 @@ const english = Object.freeze({
   "Minutos de trabajo por corrección": "Staff minutes per correction",
   "Coste por hora del equipo (€)": "Hourly labour cost (€)",
   "Días de actividad al mes": "Working days per month",
-  Simulador: "Scenario calculator",
+  "El coste oculto de la IA": "The hidden cost of AI",
   "¿Cuánto cuesta que los agentes de IA actúen más rápido de lo que puedes verificar?":
     "What does it cost when AI agents act faster than you can verify?",
   "Tu agente de IA envía presupuestos con una tarifa equivocada. Cambiar la tarifa lleva un minuto. ¿Cuánto cuesta localizar los presupuestos enviados, rehacerlos y avisar a cada cliente?":
@@ -116,7 +116,6 @@ const english = Object.freeze({
   "Ejemplos adaptados de los ensayos de MedCalc Verified. Las fuentes se han abreviado. Se carga solo la entrada, sin veredictos previos. Uso técnico, sin finalidad clínica.":
     "Adapted from MedCalc Verified tests with abbreviated sources. Only inputs are loaded. No prior verdicts are included. For technical evaluation only, not for clinical use.",
   Inicio: "Home",
-  "Mis auditorías": "My audits",
   "Buscar por producto o pregunta": "Search by product or question",
   Fuentes: "Sources",
   Respuesta: "Answer",

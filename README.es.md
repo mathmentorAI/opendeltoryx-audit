@@ -16,7 +16,7 @@ Elige las preguntas que importan a tu empresa, aporta los documentos que tenía 
 
 1. **Problema.** Los productos de IA están cambiando el mundo. Pero ¿hasta qué punto podemos confiar en lo que entienden cuando responden y actúan?
 2. **Solución.** A medida que la IA acelera nuestro trabajo, necesitamos aumentar nuestra capacidad de verificación al mismo ritmo.
-3. **OpenDeltoryx Audit.** Revisa la respuesta de la IA o la acción que propone y comprueba hasta qué punto la respaldan tus fuentes. Abre **Mis auditorías** para consultar el historial o **Comparar** para ver el mismo escenario en varios productos.
+3. **OpenDeltoryx Audit.** Revisa la respuesta de la IA o la acción que propone y comprueba hasta qué punto la respaldan tus fuentes. Abre **Auditorías** para buscar en el historial local o **Comparar** para revisar el mismo escenario en varios productos. Pulsa el logotipo de OpenDeltoryx Audit para volver al inicio.
 
 Para revisar una acción propuesta, pega la recomendación del agente como respuesta original e incluye entre las fuentes la política o las condiciones que la regulan. Audit comprueba el respaldo documental de la recomendación. No puede ejecutar ni aprobar la acción.
 
@@ -26,7 +26,9 @@ Abre el menú **Ejemplos** y elige una historia para leerla en su propia página
 
 Pulsa **Abrir en el auditor** para cargar las fuentes, la pregunta y la respuesta propuesta. Puedes editarlas antes de verificar. El relato queda fuera de las entradas del auditor. Leer una historia no llama al modelo ni genera un veredicto.
 
-## ¿Cuánto cuesta que los agentes de IA actúen más rápido de lo que puedes verificar?
+## El coste oculto de la IA
+
+**¿Cuánto cuesta que los agentes de IA actúen más rápido de lo que puedes verificar?**
 
 Un agente de IA puede enviar cientos de presupuestos antes de que alguien detecte una tarifa desactualizada. Actualizarla es solo el primer paso. También hay que localizar los presupuestos afectados, rehacerlos y avisar a los clientes.
 
