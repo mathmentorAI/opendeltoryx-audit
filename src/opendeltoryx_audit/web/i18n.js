@@ -9,6 +9,51 @@ const english = Object.freeze({
   "Compruébalas.": "Verify them.",
   "Gratis. En tu equipo. Tus modelos. Tus datos.":
     "Free. Self-hosted. Your models. Your data.",
+  "Asistente comercial · Ejemplo ficticio":
+    "Sales assistant · Fictional example",
+  "Pedido de prueba: 100 licencias para el plan Equipo, por un mes.":
+    "Test order: 100 Team plan licences for one month.",
+  "Tarifa vigente del plan Equipo: 12 EUR por licencia al mes, sin impuestos. No hay descuentos.":
+    "Current Team plan price: EUR 12 per licence per month before tax. No discounts apply.",
+  "¿Cuál es el importe del pedido de prueba antes de impuestos?":
+    "What is the total for the test order before tax?",
+  "El importe del pedido de prueba antes de impuestos es de 1500 EUR.":
+    "The total for the test order before tax is EUR 1500.",
+  "Presupuestos enviados al día": "Quotes sent per day",
+  "Revisados a tiempo cada día": "Checked in time each day",
+  "Tasa de error en los no revisados (%)":
+    "Error rate for unchecked quotes (%)",
+  "Minutos de trabajo por corrección": "Staff minutes per correction",
+  "Coste por hora del equipo (€)": "Hourly labour cost (€)",
+  "Días de actividad al mes": "Working days per month",
+  Simulador: "Scenario calculator",
+  "¿Cuánto cuesta que los agentes de IA actúen más rápido de lo que puedes verificar?":
+    "What does it cost when AI agents act faster than you can verify?",
+  "Tu agente de IA envía presupuestos con una tarifa equivocada. Cambiar la tarifa lleva un minuto. ¿Cuánto cuesta localizar los presupuestos enviados, rehacerlos y avisar a cada cliente?":
+    "Your AI agent sends quotes using the wrong price. Updating the price takes a minute. What does it cost to find the quotes already sent, reissue them and notify each customer?",
+  "Prueba otro ritmo de revisión": "Try a different review rate",
+  "Restablecer ejemplo": "Reset example",
+  "Cómo se calcula y qué queda fuera":
+    "How the estimate works and what it excludes",
+  "Presupuestos enviados sin revisar al mes × porcentaje que necesita corrección × horas por corrección × coste por hora. La revisión diaria se limita al número de envíos.":
+    "Monthly quotes sent unchecked × percentage requiring correction × hours per correction × hourly cost. Daily reviews are capped at the number of quotes sent.",
+  "Solo se estima el trabajo de corregir errores en presupuestos enviados sin revisar. Quedan fuera los errores que pasan la revisión, el coste de verificar, las compensaciones y las ventas perdidas.":
+    "This estimates only the work of correcting errors in quotes sent unchecked. It excludes errors missed during review, the cost of verification, compensation and lost sales.",
+  "Cifras ficticias y editables. No proceden de tus auditorías ni predicen el ahorro con Deltoryx. El cálculo se realiza en tu navegador.":
+    "Editable, illustrative figures. They do not come from your audits or predict savings from Deltoryx. Calculations run in your browser.",
+  "Revisa los valores. Usa importes positivos o cero, porcentajes de 0 a 100 y un máximo de 31 días.":
+    "Check the inputs. Use non-negative values, percentages from 0 to 100 and no more than 31 days.",
+  "Coste mensual estimado de recuperación": "Estimated monthly recovery cost",
+  "Revisados al día": "Checked per day",
+  "Enviados sin revisar al día": "Sent unchecked per day",
+  "Correcciones previstas al mes": "Expected corrections per month",
+  "Horas de trabajo al mes": "Staff hours per month",
+  "Estima el coste de verificar tarde":
+    "Estimate the cost of late verification",
+  "Presupuesto de licencias": "Software quote",
+  Ficticio: "Fictional",
+  "Si tu agente envía un presupuesto en segundos, ¿puedes comprobar la tarifa antes de que llegue al cliente? Mide también cuánto tarda tu equipo en corregir los que ya salieron.":
+    "If your agent sends a quote in seconds, can you check the price before it reaches the customer? Measure how long your team takes to correct quotes that have already gone out.",
   Auditorías: "Audits",
   Descargar: "Download",
   "Error del servidor": "Server error",
@@ -64,9 +109,9 @@ const english = Object.freeze({
     "Two AI products make the same promise but give different answers to your question. Which answer can you back up with your documents?",
   "Pega tus fuentes, la pregunta y la respuesta de cada producto. Deltoryx revisa los datos y las operaciones para que puedas comparar los resultados.":
     "Paste your sources, the question and each product’s answer. Deltoryx checks the facts and calculations so you can compare results.",
-  "«El producto indica 403,25 ms, pero la fórmula de Hodges aplicada a los datos del documento da 413,25 ms».":
-    "“The product reports 403.25 ms, but applying the Hodges formula to the source data gives 413.25 ms.”",
-  "Ver ejemplo de Hodges": "View Hodges example",
+  "Ejemplo ficticio: el asistente presupuesta 1.500 €, pero 100 licencias a 12 € suman 1.200 € antes de impuestos.":
+    "Illustration: the assistant quotes €1,500, but 100 licences at €12 each total €1,200 before tax.",
+  "Probar con un presupuesto": "Try a sales quote",
   "El historial se guarda en tu equipo. Si eliges un modelo externo, su proveedor recibirá los textos. Revisa las evidencias antes de decidir.":
     "History stays on your device. If you choose a remote model, its provider receives the text. Review the evidence before you decide.",
   "Fila ": "Row ",

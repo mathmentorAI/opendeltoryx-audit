@@ -227,6 +227,7 @@ function render() {
     makers,
     waiting,
   }[page]();
+  if (page === "home") setupRecovery();
 }
 function go(next) {
   page = next;
@@ -284,7 +285,7 @@ function howItWorks() {
     [
       t("Demostración"),
       t(
-        "«El producto indica 403,25 ms, pero la fórmula de Hodges aplicada a los datos del documento da 413,25 ms».",
+        "Ejemplo ficticio: el asistente presupuesta 1.500 €, pero 100 licencias a 12 € suman 1.200 € antes de impuestos.",
       ),
     ],
   ];
@@ -299,7 +300,7 @@ function howItWorks() {
           ([title, text], i) => `<li>
         <h3><span aria-hidden="true">${i + 1}</span>${title}</h3>
         <p>${text}</p>
-        ${i === 2 ? btn("example:" + cfg.examples.findIndex((example) => example.row === 701), t("Ver ejemplo de Hodges"), "link", "", "arrow") : ""}
+        ${i === 2 ? btn("quote", t("Probar con un presupuesto"), "link", "", "arrow") : ""}
       </li>`,
         )
         .join("")}
@@ -324,8 +325,12 @@ function home() {
     '</div><div class="ownership">' +
     icon("shield", 16) +
     t("Gratis. En tu equipo. Tus modelos. Tus datos.") +
-    "</div></article></section>" +
+    '</div><a class="cost-link" href="#recovery">' +
+    t("Estima el coste de verificar tarde") +
+    icon("arrow", 16) +
+    "</a></article></section>" +
     howItWorks() +
+    recoverySection() +
     '<p class="tiny">' +
     t(
       "El historial se guarda en tu equipo. Si eliges un modelo externo, su proveedor recibirá los textos. Revisa las evidencias antes de decidir.",
@@ -805,6 +810,7 @@ function makers() {
 <div class="eyebrow">${t("Deltoryx Gate para fabricantes de IA")}</div>
 <h1>${t("No hacemos tu IA más inteligente.")}<span>${t("La hacemos más confiable.")}</span></h1>
 <p>${t("Tus clientes quieren comprobar lo que promete tu producto. Integra Deltoryx Gate para revisar cada respuesta antes de entregarla y mostrarles qué datos la respaldan, cómo se calculó y qué queda por verificar.")}</p>
+<p>${t("Si tu agente envía un presupuesto en segundos, ¿puedes comprobar la tarifa antes de que llegue al cliente? Mide también cuánto tarda tu equipo en corregir los que ya salieron.")}</p>
 <div class="actions"><a class="secondary" target="_blank" rel="noopener noreferrer" href="https://github.com/mathmentorAI/deltoryx-platform-v1/blob/main/docs/quickstart-integration.md">${t("Guía de integración ↗")}</a></div>
 </section><p class="independent">${t("El comprador elige sus fuentes y su modelo auditor. Usar Gate no otorga ninguna ventaja en la evaluación.")}</p>`;
 }
@@ -869,7 +875,26 @@ document.addEventListener("click", async (e) => {
     }
     if (a === "close") $("modal").close();
     if (a === "new") start();
-    if (a === "examples") dialog("MedCalc-Bench Verified", examples());
+    if (a === "quote") {
+      $("modal").close();
+      start(quoteExample());
+    }
+    if (a === "examples")
+      dialog(
+        t("Ejemplos"),
+        '<div class="panel">' +
+          btn(
+            "quote",
+            t("Presupuesto de licencias") +
+              "<small>" +
+              t("Ficticio") +
+              "</small>" +
+              icon("next"),
+            "sample",
+          ) +
+          '</div><h3 class="spaced">MedCalc-Bench Verified</h3>' +
+          examples(),
+      );
     if (act === "example") {
       $("modal").close();
       start(cfg.examples[id]);

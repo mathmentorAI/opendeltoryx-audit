@@ -16,7 +16,17 @@ Whether you are evaluating an AI wrapper, an agent or a harness, bring a questio
 2. **Solution.** Start a **New audit**. Enter the sources, the question and one product's answer. Choose your own auditor model. Use **Audit another answer** for the second product.
 3. **Proof.** Inspect the cited evidence and calculations to see where each answer holds up or where the evidence runs out. Open **My audits** for the full history or **Compare** to view the same scenario across products.
 
-Try **View Hodges example** on the home screen to open an editable MedCalc input. The one-sentence illustration shows what a discrepancy looks like. Starting a verification runs Gate afresh.
+## What does it cost when AI agents act faster than you can verify?
+
+**Try a sales quote** opens a fictional licence order with an incorrect price. Review its terms, then start a live audit if you wish. **View examples** also includes the three MedCalc inputs.
+
+An AI agent can send hundreds of quotes before anyone spots an outdated price. Updating the price is only the first step. Someone must also find the affected quotes, reissue them and notify customers.
+
+Select **Estimate the cost of late verification** to explore the labour component of **CAIR (Cost of AI Recovery)**. Move the review slider to see how many quotes go out unchecked and how much work their errors could create.
+
+With the illustrative defaults, the agent sends 500 quotes a day and the team checks 100 before delivery. Over 20 working days, 8,000 go out unchecked. If 1% need correction, 80 corrections at 45 minutes each take **60 hours**, or **€2,400 per month** at €40 per hour.
+
+The calculator runs in your browser using your assumptions. It never uses audit results to infer an error rate. The estimate excludes review costs, errors missed during review, compensation and lost sales. It does not predict savings from Gate.
 
 Audit follows your browser's first supported language (English or Spanish), defaulting to English. Source text, submitted answers and raw Gate receipts retain their original language.
 
@@ -75,4 +85,4 @@ Single-user, trusted local machine only. Remote providers receive the submitted 
 
 Audit is available to download and evaluate free of charge using your own resources. Gate is a separate dependency under its [own license](https://github.com/mathmentorAI/deltoryx-gate/blob/a8e95106960a4cd3994d5159d7b46eaaecffb5be/LICENSE). This release does not grant production integration rights to Gate.
 
-Engineering checks only: install with `python -m pip install '.[dev]'` and run `python -m pytest`. Run language checks with `node --test tests/language.cjs`. These checks never score answers.
+Engineering checks only: install with `python -m pip install '.[dev]'` and run `python -m pytest`. Run language and calculator checks with `node --test tests/language.cjs tests/recovery.cjs`. These checks never score answers.

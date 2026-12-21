@@ -16,7 +16,17 @@ Tanto si evalúas un wrapper como un agente o un harness de IA, empieza con una 
 2. **Solución.** Abre **Nueva auditoría**. Introduce las fuentes, la pregunta y la respuesta de un producto. Elige tu modelo auditor. Usa **Auditar otra respuesta** para el segundo producto.
 3. **Demostración.** Revisa las citas y los cálculos para comprobar qué respalda cada respuesta y dónde faltan pruebas. Abre **Mis auditorías** para consultar el historial o **Comparar** para ver el mismo escenario en varios productos.
 
-Pulsa **Ver ejemplo de Hodges** en la portada para abrir una entrada editable de MedCalc. La frase de ejemplo ilustra una discrepancia. Al iniciar la verificación, Gate ejecuta el análisis desde cero.
+## ¿Cuánto cuesta que los agentes de IA actúen más rápido de lo que puedes verificar?
+
+**Probar con un presupuesto** abre un pedido ficticio de licencias con un precio erróneo. Revisa sus condiciones e inicia una auditoría real si lo deseas. **Ver ejemplos** también incluye los tres casos de MedCalc.
+
+Un agente de IA puede enviar cientos de presupuestos antes de que alguien detecte una tarifa desactualizada. Actualizarla es solo el primer paso. También hay que localizar los presupuestos afectados, rehacerlos y avisar a los clientes.
+
+Pulsa **Estima el coste de verificar tarde** para explorar el componente laboral del **CAIR (Cost of AI Recovery)**. Mueve el control de revisión para ver cuántos presupuestos salen sin verificar y cuánto trabajo podrían generar sus errores.
+
+En el ejemplo inicial, el agente envía 500 presupuestos al día y el equipo revisa 100 antes del envío. En 20 días de actividad salen 8.000 sin revisar. Si el 1 % requiere corrección, son 80 correcciones de 45 minutos cada una. En total, **60 horas de trabajo** a 40 € por hora, es decir, **2.400 € al mes**.
+
+El simulador calcula en tu navegador con los valores que introduces. La tasa de error no se deduce de tus auditorías. La estimación excluye el coste de verificar, los errores que pasan la revisión, las compensaciones y las ventas perdidas. No predice el ahorro que obtendrías con Gate.
 
 Audit usa el primer idioma compatible del navegador (español o inglés) y, si no hay ninguno, inglés. Las fuentes, las respuestas y los recibos originales de Gate mantienen su idioma.
 
@@ -75,4 +85,4 @@ Uso individual en un equipo de confianza. Los proveedores externos reciben los t
 
 La descarga y evaluación de Audit son gratuitas con tus propios recursos. Gate es una dependencia separada con [licencia propia](https://github.com/mathmentorAI/deltoryx-gate/blob/a8e95106960a4cd3994d5159d7b46eaaecffb5be/LICENSE). Esta versión no concede derechos de integración de Gate en producción.
 
-Para las comprobaciones de ingeniería instala con `python -m pip install '.[dev]'` y ejecuta `python -m pytest`. Comprueba los idiomas con `node --test tests/language.cjs`. Estas pruebas no puntúan respuestas.
+Para las comprobaciones de ingeniería instala con `python -m pip install '.[dev]'` y ejecuta `python -m pytest`. Comprueba los idiomas y el simulador con `node --test tests/language.cjs tests/recovery.cjs`. Estas pruebas no puntúan respuestas.
