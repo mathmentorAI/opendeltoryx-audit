@@ -104,14 +104,12 @@ const english = Object.freeze({
   "Cómo funciona": "How it works",
   Problema: "Problem",
   Solución: "Solution",
-  Demostración: "Proof",
-  "Dos productos de IA prometen lo mismo, pero responden de forma distinta a tu pregunta. ¿Cuál puedes justificar con tus documentos?":
-    "Two AI products make the same promise but give different answers to your question. Which answer can you back up with your documents?",
-  "Pega tus fuentes, la pregunta y la respuesta de cada producto. Deltoryx revisa los datos y las operaciones para que puedas comparar los resultados.":
-    "Paste your sources, the question and each product’s answer. Deltoryx checks the facts and calculations so you can compare results.",
-  "Ejemplo ficticio: el asistente presupuesta 1.500 €, pero 100 licencias a 12 € suman 1.200 € antes de impuestos.":
-    "Illustration: the assistant quotes €1,500, but 100 licences at €12 each total €1,200 before tax.",
-  "Probar con un presupuesto": "Try a sales quote",
+  "Los productos de IA están cambiando el mundo. Pero ¿hasta qué punto podemos confiar en sus respuestas y acciones?":
+    "AI products are changing the world. But how much can we trust their answers and actions?",
+  "A medida que la IA acelera nuestro trabajo, necesitamos aumentar nuestra capacidad de verificación al mismo ritmo.":
+    "As AI speeds up our work, we need to scale verification to keep pace.",
+  "Revisa la respuesta de la IA o la acción que propone y comprueba hasta qué punto la respaldan tus fuentes.":
+    "Review an AI answer or proposed action and see how well your sources support it.",
   "El historial se guarda en tu equipo. Si eliges un modelo externo, su proveedor recibirá los textos. Revisa las evidencias antes de decidir.":
     "History stays on your device. If you choose a remote model, its provider receives the text. Review the evidence before you decide.",
   "Fila ": "Row ",

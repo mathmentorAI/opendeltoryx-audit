@@ -14,13 +14,15 @@ Choose the questions that matter to your business, supply the documents availabl
 
 ### How it works
 
-1. **Problem.** Two vendors promise accurate answers. Ask both the same question with the same sources and keep their original answers.
-2. **Solution.** Start a **New audit**. Enter the sources, the question and one product's answer. Choose your own auditor model. Use **Audit another answer** for the second product.
-3. **Proof.** Inspect the cited evidence and calculations to see where each answer holds up or where the evidence runs out. Open **My audits** for the full history or **Compare** to view the same scenario across products.
+1. **Problem.** AI products are changing the world. But how much can we trust their answers and actions?
+2. **Solution.** As AI speeds up our work, we need to scale verification to keep pace.
+3. **OpenDeltoryx Audit.** Review an AI answer or proposed action and see how well your sources support it. Open **My audits** for the full history or **Compare** to view the same scenario across products.
+
+To review a proposed action, paste the agent’s recommendation as the original answer and include the policy or terms that govern it among your sources. Audit checks the evidence for the recommendation. It cannot execute or approve the action.
 
 ## What does it cost when AI agents act faster than you can verify?
 
-**Try a sales quote** opens a fictional licence order with an incorrect price. Review its terms, then start a live audit if you wish. **View examples** also includes the three MedCalc inputs.
+Select **View examples** to choose a fictional software quote or one of three MedCalc cases. Review the inputs before starting a live audit.
 
 An AI agent can send hundreds of quotes before anyone spots an outdated price. Updating the price is only the first step. Someone must also find the affected quotes, reissue them and notify customers.
 
@@ -79,7 +81,7 @@ Integrate Deltoryx Gate to check answers before delivery and show customers how 
 
 Audit calls [Deltoryx Gate 4.0.0](https://github.com/mathmentorAI/deltoryx-gate/tree/a8e95106960a4cd3994d5159d7b46eaaecffb5be) through `claimlayer.v4.planner.verify_claim` with planner 50. Gate interprets the claim using a model and checks the proposed derivation. A coherent proof remains conditional on that interpretation. Review every result, including any proposed alternative. The history label summarizes the last attempt. A failed provider call leaves the audit incomplete. There is no global score or authorization to act.
 
-[Example provenance](EXAMPLES.md) covers three adapted MedCalc Verified inputs. They contain no stored verification output. This tool is for evaluation only and has no clinical purpose. The [archived design](design/OpenDeltoryx-Audit.html) is a static mockup with fictional data, excluded from the installed app.
+[Example provenance](EXAMPLES.md) covers the fictional software quote and three adapted MedCalc Verified inputs. They contain no stored verification output. This tool is for evaluation only and has no clinical purpose. The [archived design](design/OpenDeltoryx-Audit.html) is a static mockup with fictional data, excluded from the installed app.
 
 ## Privacy and distribution
 

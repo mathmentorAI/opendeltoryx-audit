@@ -273,19 +273,19 @@ function howItWorks() {
     [
       t("Problema"),
       t(
-        "Dos productos de IA prometen lo mismo, pero responden de forma distinta a tu pregunta. ¿Cuál puedes justificar con tus documentos?",
+        "Los productos de IA están cambiando el mundo. Pero ¿hasta qué punto podemos confiar en sus respuestas y acciones?",
       ),
     ],
     [
       t("Solución"),
       t(
-        "Pega tus fuentes, la pregunta y la respuesta de cada producto. Deltoryx revisa los datos y las operaciones para que puedas comparar los resultados.",
+        "A medida que la IA acelera nuestro trabajo, necesitamos aumentar nuestra capacidad de verificación al mismo ritmo.",
       ),
     ],
     [
-      t("Demostración"),
+      "OpenDeltoryx Audit",
       t(
-        "Ejemplo ficticio: el asistente presupuesta 1.500 €, pero 100 licencias a 12 € suman 1.200 € antes de impuestos.",
+        "Revisa la respuesta de la IA o la acción que propone y comprueba hasta qué punto la respaldan tus fuentes.",
       ),
     ],
   ];
@@ -300,7 +300,7 @@ function howItWorks() {
           ([title, text], i) => `<li>
         <h3><span aria-hidden="true">${i + 1}</span>${title}</h3>
         <p>${text}</p>
-        ${i === 2 ? btn("quote", t("Probar con un presupuesto"), "link", "", "arrow") : ""}
+        ${i === 2 ? btn("examples", t("Ver ejemplos"), "link", "", "arrow") : ""}
       </li>`,
         )
         .join("")}
