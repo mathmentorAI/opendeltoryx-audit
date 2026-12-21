@@ -90,7 +90,7 @@ const english = Object.freeze({
     "The key stays in memory. External providers receive the submitted text. Set AUDIT_BASE_URL at startup to use your own server.",
   "Olvidar clave de la pestaña": "Forget key for this tab",
   Comparar: "Compare",
-  "Para fabricantes": "For AI vendors",
+  "Para fabricantes de productos de IA": "For AI product vendors",
   Pregunta: "Question",
   Producto: "Product",
   "Resultado de Gate": "Gate assessment",
@@ -191,7 +191,7 @@ const english = Object.freeze({
   "Auditar otra respuesta": "Audit another answer",
   Repetir: "Repeat",
   Eliminar: "Delete",
-  "Deltoryx Gate para fabricantes de IA": "Deltoryx Gate for AI vendors",
+  "Deltoryx Gate para fabricantes de productos de IA": "Deltoryx Gate for AI product vendors",
   "No hacemos tu IA más inteligente.": "We don’t make your AI smarter.",
   "La hacemos más confiable.": "We make it more trustworthy.",
   "Tus clientes quieren comprobar lo que promete tu producto. Integra Deltoryx Gate para revisar cada respuesta antes de entregarla y mostrarles qué datos la respaldan, cómo se calculó y qué queda por verificar.":

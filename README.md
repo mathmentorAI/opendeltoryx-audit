@@ -16,7 +16,7 @@ Choose the questions that matter to your business, supply the documents availabl
 
 1. **Problem.** AI products are changing the world. But how much can we trust their understanding for answers and actions?
 2. **Solution.** As AI speeds up our work, we need to scale verification to keep pace.
-3. **OpenDeltoryx Audit.** Review an AI answer or proposed action and see how well your sources support it. Select **Audits** to search your local history or **Compare** to review the same scenario across products. Select the OpenDeltoryx Audit logo to return home.
+3. **OpenDeltoryx Audit.** Review an AI answer or proposed action and see how well your sources support it. Select **Audits** to search your local history. Select the OpenDeltoryx Audit logo to return home.
 
 To review a proposed action, paste the agent’s recommendation as the original answer and include the policy or terms that govern it among your sources. Audit checks the evidence for the recommendation. It cannot execute or approve the action.
 
@@ -60,7 +60,7 @@ The homepage plays the winged Oryx animation silently on your first visit. Use t
 1. Select the gear next to **Download** to open **Auditor settings**. Choose a compatible model and enter your key for this tab, or set the corresponding environment variable before launch. The Google model name is a configurable starting value. Check availability in your account.
 2. In **Examples**, choose a story and select **Open in auditor** to load its inputs. To use your own material, select **New audit** and paste the sources, original question and answer. Review the expected value type and indicate whether the product abstained.
 3. **Verify with Gate** sends the inputs to your configured provider. Each call uses a real model and may incur costs. Linked repetition is enabled by default and makes a second fresh verification. You can turn it off.
-4. Inspect both checks, their evidence and any disagreement. Save the JSON receipt or print a PDF. Use **Audit another answer** to preserve the same question and sources for a different product. **Compare** groups identical questions, ordered sources, value types and unit profiles. Check model and repetition settings before drawing conclusions.
+4. Inspect both checks, their evidence and any disagreement. Save the JSON receipt or print a PDF. Use **Audit another answer** to preserve the same question and sources for a different product. In **Audits**, **Compare products** appears when at least two audits share the same question, ordered sources, value type and unit profile. Check model and repetition settings before drawing conclusions.
 
 | Provider | Key | Endpoint |
 |---|---|---|
@@ -77,7 +77,7 @@ What happens if the source itself is wrong? In a sandbox, compare a customer not
 
 Ask the vendor to show how it would find affected orders and correct them. Track detection time, staff effort, customer notifications and direct expenses separately. Audit helps document the answer and its evidence. Operational recovery costs require records from the business.
 
-## For AI vendors
+## For AI product vendors
 
 **We don't make your AI smarter. We make it more trustworthy.**
 
@@ -97,4 +97,4 @@ Single-user, trusted local machine only. Remote providers receive the submitted 
 
 Audit is available to download and evaluate free of charge using your own resources. Gate is a separate dependency under its [own license](https://github.com/mathmentorAI/deltoryx-gate/blob/a8e95106960a4cd3994d5159d7b46eaaecffb5be/LICENSE). This release does not grant production integration rights to Gate.
 
-Engineering checks only: install with `python -m pip install '.[dev]'` and run `python -m pytest`. Run language and calculator checks with `node --test tests/language.cjs tests/recovery.cjs`. These checks never score answers.
+Engineering checks only: install with `python -m pip install '.[dev]'` and run `python -m pytest`. Run language, calculator and navigation checks with `node --test tests/language.cjs tests/recovery.cjs tests/navigation.cjs`. These checks never score answers.

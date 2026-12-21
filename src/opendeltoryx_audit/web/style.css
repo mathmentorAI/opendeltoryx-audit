@@ -1441,6 +1441,11 @@ dialog:has(.story-menu) {
     font-size: clamp(11px, 3vw, 13px);
     padding-inline: 0;
   }
+  .bar nav button[data-a="makers"] {
+    max-width: 48%;
+    white-space: normal;
+    line-height: 1.15;
+  }
   .reading article p,
   .reading blockquote {
     font-size: 16px;

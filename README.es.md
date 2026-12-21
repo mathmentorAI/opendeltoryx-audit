@@ -16,7 +16,7 @@ Elige las preguntas que importan a tu empresa, aporta los documentos que tenía 
 
 1. **Problema.** Los productos de IA están cambiando el mundo. Pero ¿hasta qué punto podemos confiar en lo que entienden cuando responden y actúan?
 2. **Solución.** A medida que la IA acelera nuestro trabajo, necesitamos aumentar nuestra capacidad de verificación al mismo ritmo.
-3. **OpenDeltoryx Audit.** Revisa la respuesta de la IA o la acción que propone y comprueba hasta qué punto la respaldan tus fuentes. Abre **Auditorías** para buscar en el historial local o **Comparar** para revisar el mismo escenario en varios productos. Pulsa el logotipo de OpenDeltoryx Audit para volver al inicio.
+3. **OpenDeltoryx Audit.** Revisa la respuesta de la IA o la acción que propone y comprueba hasta qué punto la respaldan tus fuentes. Abre **Auditorías** para buscar en el historial local. Pulsa el logotipo de OpenDeltoryx Audit para volver al inicio.
 
 Para revisar una acción propuesta, pega la recomendación del agente como respuesta original e incluye entre las fuentes la política o las condiciones que la regulan. Audit comprueba el respaldo documental de la recomendación. No puede ejecutar ni aprobar la acción.
 
@@ -60,7 +60,7 @@ En la primera visita, la portada reproduce sin sonido la animación del Oryx ala
 1. Pulsa el engranaje junto a **Descargar** para abrir **Configurar el auditor**. Elige un modelo compatible e introduce la clave para esta pestaña o configura la variable de entorno antes de iniciar. El nombre del modelo de Google es configurable. Comprueba su disponibilidad en tu cuenta.
 2. En **Ejemplos**, elige una historia y pulsa **Abrir en el auditor** para cargar sus datos. Si prefieres usar tu propio material, selecciona **Nueva auditoría** y pega las fuentes, la pregunta original y la respuesta. Revisa el tipo de dato esperado e indica si el producto se abstuvo.
 3. **Verificar con Gate** envía los textos al proveedor configurado. Cada llamada usa un modelo real y puede generar costes. La repetición enlazada está activa por defecto y realiza una segunda verificación nueva. Puedes desactivarla.
-4. Revisa ambas verificaciones, sus evidencias y discrepancias. Guarda el recibo JSON o imprime un PDF. Usa **Auditar otra respuesta** para mantener la pregunta y las fuentes con otro producto. **Comparar** agrupa preguntas, fuentes ordenadas, tipos de dato y perfiles de unidades idénticos. Comprueba el modelo y las repeticiones antes de sacar conclusiones.
+4. Revisa ambas verificaciones, sus evidencias y discrepancias. Guarda el recibo JSON o imprime un PDF. Usa **Auditar otra respuesta** para mantener la pregunta y las fuentes con otro producto. En **Auditorías** aparece **Comparar productos** cuando al menos dos auditorías comparten pregunta, fuentes en el mismo orden, tipo de dato y perfil de unidades. Comprueba el modelo y las repeticiones antes de sacar conclusiones.
 
 | Proveedor | Clave | Conexión |
 |---|---|---|
@@ -77,7 +77,7 @@ El servidor propio debe admitir chat completions, contexto y salida suficientes.
 
 Pide al proveedor que muestre cómo localizaría los pedidos afectados y cómo los corregiría. Registra por separado el tiempo de detección, el trabajo del equipo, las comunicaciones a clientes y los gastos directos. Audit ayuda a documentar la respuesta y sus evidencias. El coste operativo de la recuperación requiere registros de la empresa.
 
-## Para fabricantes
+## Para fabricantes de productos de IA
 
 **No hacemos tu IA más inteligente. La hacemos más confiable.**
 
@@ -97,4 +97,4 @@ Uso individual en un equipo de confianza. Los proveedores externos reciben los t
 
 La descarga y evaluación de Audit son gratuitas con tus propios recursos. Gate es una dependencia separada con [licencia propia](https://github.com/mathmentorAI/deltoryx-gate/blob/a8e95106960a4cd3994d5159d7b46eaaecffb5be/LICENSE). Esta versión no concede derechos de integración de Gate en producción.
 
-Para las comprobaciones de ingeniería instala con `python -m pip install '.[dev]'` y ejecuta `python -m pytest`. Comprueba los idiomas y el simulador con `node --test tests/language.cjs tests/recovery.cjs`. Estas pruebas no puntúan respuestas.
+Para las comprobaciones de ingeniería instala con `python -m pip install '.[dev]'` y ejecuta `python -m pytest`. Comprueba los idiomas, el simulador y la navegación con `node --test tests/language.cjs tests/recovery.cjs tests/navigation.cjs`. Estas pruebas no puntúan respuestas.

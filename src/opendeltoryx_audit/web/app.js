@@ -193,37 +193,25 @@ function settings() {
   update();
 }
 function render() {
-  $("bar").innerHTML =
-    btn("home", logo + "OpenDeltoryx<span>Audit</span>", "brand") +
-    "<nav>" +
-    btn(
-      "history",
-      t("Auditorías"),
-      !["makers", "compare", "examples"].includes(page) ? "active" : "",
-      "audit",
-    ) +
-    btn(
-      "examples",
-      t("Ejemplos"),
-      page === "examples" ? "active" : "",
-      "folder",
-    ) +
-    btn(
-      "compare",
-      t("Comparar"),
-      page === "compare" ? "active" : "",
-      "compare",
-    ) +
-    btn(
-      "makers",
-      t("Para fabricantes"),
-      page === "makers" ? "active" : "",
-      "shield",
-    ) +
-    '</nav><div class="actions right">' +
-    `<button data-a="settings" class="icon" title="${t("Configurar el auditor")}" aria-label="${t("Configurar el auditor")}">${icon("gear")}</button>` +
-    `<a class="download" href="https://github.com/mathmentorAI/opendeltoryx-audit/archive/refs/heads/main.zip" rel="noreferrer">${icon("export", 16)}${t("Descargar")}</a>` +
-    "</div>";
+  const sections = [
+    ["history", t("Auditorías"), "audit"],
+    ["examples", t("Ejemplos"), "folder"],
+    ["makers", t("Para fabricantes de productos de IA"), "shield"],
+  ];
+  const active = ["compare", "detail"].includes(page) ? "history" : page;
+  const navigation = sections
+    .map(([id, label, symbol]) =>
+      btn(id, label, active === id ? "active" : "", symbol),
+    )
+    .join("");
+  $("bar").innerHTML = [
+    btn("home", logo + "OpenDeltoryx<span>Audit</span>", "brand"),
+    `<nav>${navigation}</nav>`,
+    '<div class="actions right">',
+    `<button data-a="settings" class="icon" title="${t("Configurar el auditor")}" aria-label="${t("Configurar el auditor")}">${icon("gear")}</button>`,
+    `<a class="download" href="https://github.com/mathmentorAI/opendeltoryx-audit/archive/refs/heads/main.zip" rel="noreferrer">${icon("export", 16)}${t("Descargar")}</a>`,
+    "</div>",
+  ].join("");
   $("app").innerHTML = {
     home,
     examples: storyPage,
@@ -383,6 +371,17 @@ function home() {
     "</p>"
   );
 }
+function comparisonGroups() {
+  const groups = new Map();
+  for (const row of rows) {
+    if (!groups.has(row.group)) groups.set(row.group, []);
+    groups.get(row.group).push(row);
+  }
+  for (const [key, entries] of groups) {
+    if (entries.length < 2) groups.delete(key);
+  }
+  return groups;
+}
 function historyView() {
   return (
     back("home", t("Inicio")) +
@@ -391,6 +390,9 @@ function historyView() {
     "</h2>" +
     btn("new", t("Nueva auditoría"), "primary", "plus") +
     "</div>" +
+    (comparisonGroups().size
+      ? btn("compare", t("Comparar productos"), "link", "compare")
+      : "") +
     field("search", t("Buscar por producto o pregunta"), query) +
     '<div id="rows" class="spaced">' +
     filtered() +
@@ -571,14 +573,11 @@ async function submit() {
   }
 }
 function compare() {
-  let groups = new Map();
-  for (const x of rows) {
-    if (!groups.has(x.group)) groups.set(x.group, []);
-    groups.get(x.group).push(x);
-  }
-  if (!groups.has(activeGroup)) activeGroup = rows[0]?.group;
-  let data = groups.get(activeGroup) || [];
+  const groups = comparisonGroups();
+  if (!groups.has(activeGroup)) activeGroup = groups.keys().next().value;
+  const data = groups.get(activeGroup) || [];
   return (
+    back("history", t("Auditorías")) +
     '<div class="row"><h1 style="font-size:32px">' +
     t("Comparar productos") +
     "</h1>" +
@@ -827,7 +826,7 @@ function detail() {
 function makers() {
   return `<section class="pitch">
 <img src="${brandSource}" alt="Deltoryx">
-<div class="eyebrow">${t("Deltoryx Gate para fabricantes de IA")}</div>
+<div class="eyebrow">${t("Deltoryx Gate para fabricantes de productos de IA")}</div>
 <h1>${t("No hacemos tu IA más inteligente.")}<span>${t("La hacemos más confiable.")}</span></h1>
 <p>${t("Tus clientes quieren comprobar lo que promete tu producto. Integra Deltoryx Gate para revisar cada respuesta antes de entregarla y mostrarles qué datos la respaldan, cómo se calculó y qué queda por verificar.")}</p>
 <p>${t("Si tu agente envía un presupuesto en segundos, ¿puedes comprobar la tarifa antes de que llegue al cliente? Mide también cuánto tarda tu equipo en corregir los que ya salieron.")}</p>
