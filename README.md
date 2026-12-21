@@ -2,9 +2,23 @@
 
 # OpenDeltoryx Audit
 
+## Every AI product makes promises. Verify them.
+
+Whether you are evaluating an AI wrapper, an agent or a harness, bring a question from your business and the documents a vendor's product could consult. **OpenDeltoryx Audit** helps you check which answers the sources support, which they contradict and which remain unverified.
+
+**Free. Self-hosted. Your models. Your data.**
+
 [Download ZIP](https://github.com/mathmentorAI/opendeltoryx-audit/archive/refs/heads/main.zip)
 
-Check a vendor's AI answer against the exact question and sources you supplied. The local interface follows your browser’s first supported language (English or Spanish), defaulting to English. Evidence, submitted answers and raw Gate receipts keep their original language. Bring your own model, keep the full verification receipts and compare products on the same material.
+### How it works
+
+1. **Problem.** Two vendors promise accurate answers. Ask both the same question with the same sources and keep their original answers.
+2. **Solution.** Start a **New audit**. Enter the sources, the question and one product's answer. Choose your own auditor model. Use **Audit another answer** for the second product.
+3. **Proof.** Inspect the cited evidence and calculations to see where each answer holds up or where the evidence runs out. Open **My audits** for the full history or **Compare** to view the same scenario across products.
+
+Try **View Hodges example** on the home screen to open an editable MedCalc input. The one-sentence illustration shows what a discrepancy looks like. Starting a verification runs Gate afresh.
+
+Audit follows your browser's first supported language (English or Spanish), defaulting to English. Source text, submitted answers and raw Gate receipts retain their original language.
 
 ## Get started
 
@@ -35,7 +49,19 @@ On Windows use `py -m venv .venv` and activate with `.venv\Scripts\Activate.ps1`
 
 A custom server must implement compatible chat completions and support the required context and output size. Loopback can run without a key. Other endpoints require HTTPS. The interface does not read .env files.
 
-**For AI vendors** links directly to the [integration guide](https://github.com/mathmentorAI/deltoryx-platform-v1/blob/main/docs/quickstart-integration.md). You can access MedCalc examples from the home screen.
+## A question for your next vendor demo
+
+What happens if the source itself is wrong? In a sandbox, compare a customer notice with the current subscription record. Record which source governs the order and when it took effect. An answer can accurately quote a mistaken notice. With only that notice, the audit cannot establish what the customer actually bought.
+
+Ask the vendor to show how it would find affected orders and correct them. Track detection time, staff effort, customer notifications and direct expenses separately. Audit helps document the answer and its evidence. Operational recovery costs require records from the business.
+
+## For AI vendors
+
+**We don't make your AI smarter. We make it more trustworthy.**
+
+Integrate Deltoryx Gate to check answers before delivery and show customers how the evidence supports each conclusion. The buyer selects the sources and auditor model. Using Gate confers no advantage in the evaluation.
+
+[Integration guide](https://github.com/mathmentorAI/deltoryx-platform-v1/blob/main/docs/quickstart-integration.md)
 
 ## Evidence and limits
 

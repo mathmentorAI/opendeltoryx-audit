@@ -2,9 +2,23 @@
 
 # OpenDeltoryx Audit
 
+## Todos los productos de IA hacen promesas. Compruébalas.
+
+Tanto si evalúas un wrapper como un agente o un harness de IA, empieza con una pregunta de tu empresa y los documentos que podía consultar el producto. **OpenDeltoryx Audit** te ayuda a comprobar qué respuestas respaldan tus fuentes, cuáles contradicen y cuáles quedan sin verificar.
+
+**Gratis. En tu equipo. Tus modelos. Tus datos.**
+
 [Descargar ZIP](https://github.com/mathmentorAI/opendeltoryx-audit/archive/refs/heads/main.zip)
 
-Contrasta la respuesta de un proveedor de IA con la pregunta y las fuentes que le entregaste. La interfaz local usa el primer idioma compatible del navegador (español o inglés) y, si no hay ninguno, inglés. Las fuentes, respuestas y recibos originales de Gate mantienen su idioma. Usa tu modelo, conserva los recibos de verificación y compara productos con el mismo material.
+### Cómo funciona
+
+1. **Problema.** Dos proveedores prometen respuestas precisas. Hazles la misma pregunta con las mismas fuentes y conserva las respuestas originales.
+2. **Solución.** Abre **Nueva auditoría**. Introduce las fuentes, la pregunta y la respuesta de un producto. Elige tu modelo auditor. Usa **Auditar otra respuesta** para el segundo producto.
+3. **Demostración.** Revisa las citas y los cálculos para comprobar qué respalda cada respuesta y dónde faltan pruebas. Abre **Mis auditorías** para consultar el historial o **Comparar** para ver el mismo escenario en varios productos.
+
+Pulsa **Ver ejemplo de Hodges** en la portada para abrir una entrada editable de MedCalc. La frase de ejemplo ilustra una discrepancia. Al iniciar la verificación, Gate ejecuta el análisis desde cero.
+
+Audit usa el primer idioma compatible del navegador (español o inglés) y, si no hay ninguno, inglés. Las fuentes, las respuestas y los recibos originales de Gate mantienen su idioma.
 
 ## Primeros pasos
 
@@ -35,7 +49,19 @@ En Windows usa `py -m venv .venv` y activa con `.venv\Scripts\Activate.ps1`. La 
 
 El servidor propio debe admitir chat completions, contexto y salida suficientes. Un servidor local puede funcionar sin clave. Los externos requieren HTTPS. La interfaz no lee archivos .env.
 
-**Para fabricantes** enlaza directamente a la [guía de integración](https://github.com/mathmentorAI/deltoryx-platform-v1/blob/main/docs/quickstart-integration.md). Los ejemplos de MedCalc están disponibles en la pantalla de inicio.
+## Una pregunta para la próxima demostración del proveedor
+
+¿Qué pasa si la propia fuente contiene un error? En un entorno de prueba, contrasta un aviso al cliente con el registro vigente de su suscripción. Documenta qué fuente rige el pedido y desde cuándo. Una respuesta puede citar fielmente un aviso equivocado. Si solo aportas ese aviso, la auditoría no puede determinar qué compró realmente el cliente.
+
+Pide al proveedor que muestre cómo localizaría los pedidos afectados y cómo los corregiría. Registra por separado el tiempo de detección, el trabajo del equipo, las comunicaciones a clientes y los gastos directos. Audit ayuda a documentar la respuesta y sus evidencias. El coste operativo de la recuperación requiere registros de la empresa.
+
+## Para fabricantes
+
+**No hacemos tu IA más inteligente. La hacemos más confiable.**
+
+Integra Deltoryx Gate para revisar las respuestas antes de entregarlas y mostrar a tus clientes qué evidencias respaldan cada conclusión. El comprador elige las fuentes y el modelo auditor. Usar Gate no otorga ninguna ventaja en la evaluación.
+
+[Guía de integración](https://github.com/mathmentorAI/deltoryx-platform-v1/blob/main/docs/quickstart-integration.md)
 
 ## Evidencias y límites
 

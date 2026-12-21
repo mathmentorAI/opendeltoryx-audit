@@ -6,6 +6,9 @@ const locale =
 const language = locale.slice(0, 2).toLowerCase();
 document.documentElement.lang = language;
 const english = Object.freeze({
+  "Compruébalas.": "Verify them.",
+  "Gratis. En tu equipo. Tus modelos. Tus datos.":
+    "Free. Self-hosted. Your models. Your data.",
   Auditorías: "Audits",
   Descargar: "Download",
   "Error del servidor": "Server error",
@@ -47,17 +50,25 @@ const english = Object.freeze({
   Producto: "Product",
   "Resultado de Gate": "Gate assessment",
   "Todavía no hay auditorías que mostrar.": "No audits to show yet.",
-  "¿Puedes confiar en la<br>respuesta de tu IA?":
-    "Can you trust your<br>AI’s answer?",
-  "Contrasta lo que te ha respondido con tus documentos y descubre qué puedes demostrar.":
-    "Check the answer against your documents and see what the evidence supports.",
+  "Todos los productos de IA hacen promesas.":
+    "Every AI product makes promises.",
+  "En un mundo de wrappers, agentes y harnesses de IA, OpenDeltoryx Audit te muestra qué respuestas respaldan tus fuentes, cuáles contradicen y cuáles quedan sin verificar.":
+    "In a world of AI wrappers, agents and harnesses, OpenDeltoryx Audit shows which answers your sources support, which they contradict and which remain unverified.",
   "Nueva auditoría": "New audit",
   "Ver ejemplos": "View examples",
-  "Auditorías recientes": "Recent audits",
-  "Ver todas": "View all",
-  "Empieza con MedCalc-Bench Verified": "Start with MedCalc-Bench Verified",
-  "Historial local en este equipo · Los resultados dependen de la interpretación del modelo y requieren revisión humana.":
-    "History is stored on this device. Results depend on the model’s interpretation and require human review.",
+  "Cómo funciona": "How it works",
+  Problema: "Problem",
+  Solución: "Solution",
+  Demostración: "Proof",
+  "Dos productos de IA prometen lo mismo, pero responden de forma distinta a tu pregunta. ¿Cuál puedes justificar con tus documentos?":
+    "Two AI products make the same promise but give different answers to your question. Which answer can you back up with your documents?",
+  "Pega tus fuentes, la pregunta y la respuesta de cada producto. Deltoryx revisa los datos y las operaciones para que puedas comparar los resultados.":
+    "Paste your sources, the question and each product’s answer. Deltoryx checks the facts and calculations so you can compare results.",
+  "«El producto indica 403,25 ms, pero la fórmula de Hodges aplicada a los datos del documento da 413,25 ms».":
+    "“The product reports 403.25 ms, but applying the Hodges formula to the source data gives 413.25 ms.”",
+  "Ver ejemplo de Hodges": "View Hodges example",
+  "El historial se guarda en tu equipo. Si eliges un modelo externo, su proveedor recibirá los textos. Revisa las evidencias antes de decidir.":
+    "History stays on your device. If you choose a remote model, its provider receives the text. Review the evidence before you decide.",
   "Fila ": "Row ",
   "Ejemplos adaptados de los ensayos de MedCalc Verified. Las fuentes se han abreviado. Se carga solo la entrada, sin veredictos previos. Uso técnico, sin finalidad clínica.":
     "Adapted from MedCalc Verified tests with abbreviated sources. Only inputs are loaded. No prior verdicts are included. For technical evaluation only, not for clinical use.",
@@ -91,9 +102,9 @@ const english = Object.freeze({
   "Una verificación": "One check",
   " con tu cuenta. Puede generar cargos. Los textos y recibos se guardan en este equipo.":
     " using your account. Charges may apply. Text and receipts are saved on this device.",
-  "¿Qué información tenía la IA?": "What information did the AI have?",
-  "¿Qué le preguntaste?": "What did you ask?",
-  "¿Qué te respondió?": "How did it answer?",
+  "¿Qué fuentes tenía el producto?": "Which sources did the product have?",
+  "¿Qué pregunta pusiste a prueba?": "What question did you test?",
+  "¿Qué respondió el producto?": "What did the product answer?",
   "Basado en MedCalc Verified · Fila ": "Based on MedCalc Verified · Row ",
   "Texto adaptado": "Adapted text",
   "Usa texto sin información sensible. El historial local no está cifrado.":
@@ -108,8 +119,8 @@ const english = Object.freeze({
     "The model is building a fresh derivation. This can take several minutes. Keep this tab open.",
   "Comparar productos": "Compare products",
   "Exportar PDF": "Export PDF",
-  "Se agrupan las respuestas con la misma pregunta, fuentes, tipo de objetivo y perfil de unidades. Comprueba también el modelo auditor.":
-    "Answers are grouped by question, sources, expected value type and unit profile. Check the auditor model too.",
+  "Compara cómo responde cada producto a la misma pregunta. Agrupamos las respuestas por fuentes, pregunta, tipo de dato y perfil de unidades. Comprueba también qué modelo hizo la auditoría.":
+    "See how each product answers the same question. We group answers by sources, question, value type and unit profile. Check which model performed each audit, too.",
   Escenario: "Scenario",
   "Con repetición": "With repeat",
   "Sin repetición": "Single check",
@@ -140,9 +151,9 @@ const english = Object.freeze({
   Eliminar: "Delete",
   "Deltoryx Gate para fabricantes de IA": "Deltoryx Gate for AI vendors",
   "No hacemos tu IA más inteligente.": "We don’t make your AI smarter.",
-  "La ayudamos a ser más confiable.": "We help make it more trustworthy.",
-  "Integra Deltoryx Gate para contrastar las respuestas con sus fuentes. Si un cliente pregunta «¿cómo lo sabes?», podrás mostrarle las premisas y las operaciones que respaldan el resultado.":
-    "Integrate Deltoryx Gate to check answers against their sources. When a customer asks “How do you know?”, show them the premises and operations behind the result.",
+  "La hacemos más confiable.": "We make it more trustworthy.",
+  "Tus clientes quieren comprobar lo que promete tu producto. Integra Deltoryx Gate para revisar cada respuesta antes de entregarla y mostrarles qué datos la respaldan, cómo se calculó y qué queda por verificar.":
+    "Your customers want to verify what your product promises. Integrate Deltoryx Gate to check each answer before delivery and show them the supporting evidence, the calculation and what remains unverified.",
   "Guía de integración ↗": "Integration guide ↗",
   "El comprador elige sus fuentes y su modelo auditor. Usar Gate no otorga ninguna ventaja en la evaluación.":
     "Buyers choose their sources and auditor model. Using Gate gives no advantage in the evaluation.",

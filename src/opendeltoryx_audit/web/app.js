@@ -267,34 +267,68 @@ function list(data) {
         t("Todavía no hay auditorías que mostrar.") +
         "</div>";
 }
+function howItWorks() {
+  const steps = [
+    [
+      t("Problema"),
+      t(
+        "Dos productos de IA prometen lo mismo, pero responden de forma distinta a tu pregunta. ¿Cuál puedes justificar con tus documentos?",
+      ),
+    ],
+    [
+      t("Solución"),
+      t(
+        "Pega tus fuentes, la pregunta y la respuesta de cada producto. Deltoryx revisa los datos y las operaciones para que puedas comparar los resultados.",
+      ),
+    ],
+    [
+      t("Demostración"),
+      t(
+        "«El producto indica 403,25 ms, pero la fórmula de Hodges aplicada a los datos del documento da 413,25 ms».",
+      ),
+    ],
+  ];
+  return `<section aria-labelledby="how-title">
+    <div class="row how-heading">
+      <h2 id="how-title">${t("Cómo funciona")}</h2>
+      ${btn("history", t("Mis auditorías"), "link", "", "arrow")}
+    </div>
+    <ol class="panel how-steps">
+      ${steps
+        .map(
+          ([title, text], i) => `<li>
+        <h3><span aria-hidden="true">${i + 1}</span>${title}</h3>
+        <p>${text}</p>
+        ${i === 2 ? btn("example:" + cfg.examples.findIndex((example) => example.row === 701), t("Ver ejemplo de Hodges"), "link", "", "arrow") : ""}
+      </li>`,
+        )
+        .join("")}
+    </ol>
+  </section>`;
+}
 function home() {
   return (
     '<section class="hero">' +
     $("hero").innerHTML +
     "<article><h1>" +
-    t("¿Puedes confiar en la<br>respuesta de tu IA?") +
-    "</h1><p>" +
+    t("Todos los productos de IA hacen promesas.") +
+    "<span>" +
+    t("Compruébalas.") +
+    "</span></h1><p>" +
     t(
-      "Contrasta lo que te ha respondido con tus documentos y descubre qué puedes demostrar.",
+      "En un mundo de wrappers, agentes y harnesses de IA, OpenDeltoryx Audit te muestra qué respuestas respaldan tus fuentes, cuáles contradicen y cuáles quedan sin verificar.",
     ) +
     '</p><div class="actions">' +
     btn("new", t("Nueva auditoría"), "primary", "plus") +
     btn("examples", t("Ver ejemplos"), "secondary", "folder") +
+    '</div><div class="ownership">' +
+    icon("shield", 16) +
+    t("Gratis. En tu equipo. Tus modelos. Tus datos.") +
     "</div></article></section>" +
-    (rows.length
-      ? '<div class="row recent"><h2>' +
-        t("Auditorías recientes") +
-        "</h2>" +
-        btn("history", t("Ver todas"), "link", "", "arrow") +
-        "</div>" +
-        list(rows.slice(0, 5))
-      : '<div class="row recent"><h2>' +
-        t("Empieza con MedCalc-Bench Verified") +
-        "</h2></div>" +
-        examples()) +
+    howItWorks() +
     '<p class="tiny">' +
     t(
-      "Historial local en este equipo · Los resultados dependen de la interpretación del modelo y requieren revisión humana.",
+      "El historial se guarda en tu equipo. Si eliges un modelo externo, su proveedor recibirá los textos. Revisa las evidencias antes de decidir.",
     ) +
     "</p>"
   );
@@ -448,9 +482,9 @@ function wizard() {
       .join('<div class="rule"></div>') +
     '</div><div class="panel spaced"><div class="pad"><h1>' +
     [
-      t("¿Qué información tenía la IA?"),
-      t("¿Qué le preguntaste?"),
-      t("¿Qué te respondió?"),
+      t("¿Qué fuentes tenía el producto?"),
+      t("¿Qué pregunta pusiste a prueba?"),
+      t("¿Qué respondió el producto?"),
     ][step] +
     "</h1>" +
     (form.row
@@ -528,7 +562,7 @@ function compare() {
       : "") +
     "</div><p>" +
     t(
-      "Se agrupan las respuestas con la misma pregunta, fuentes, tipo de objetivo y perfil de unidades. Comprueba también el modelo auditor.",
+      "Compara cómo responde cada producto a la misma pregunta. Agrupamos las respuestas por fuentes, pregunta, tipo de dato y perfil de unidades. Comprueba también qué modelo hizo la auditoría.",
     ) +
     "</p>" +
     (data.length
@@ -769,8 +803,8 @@ function makers() {
   return `<section class="pitch">
 <img src="${brandSource}" alt="Deltoryx">
 <div class="eyebrow">${t("Deltoryx Gate para fabricantes de IA")}</div>
-<h1>${t("No hacemos tu IA más inteligente.")}<span>${t("La ayudamos a ser más confiable.")}</span></h1>
-<p>${t("Integra Deltoryx Gate para contrastar las respuestas con sus fuentes. Si un cliente pregunta «¿cómo lo sabes?», podrás mostrarle las premisas y las operaciones que respaldan el resultado.")}</p>
+<h1>${t("No hacemos tu IA más inteligente.")}<span>${t("La hacemos más confiable.")}</span></h1>
+<p>${t("Tus clientes quieren comprobar lo que promete tu producto. Integra Deltoryx Gate para revisar cada respuesta antes de entregarla y mostrarles qué datos la respaldan, cómo se calculó y qué queda por verificar.")}</p>
 <div class="actions"><a class="secondary" target="_blank" rel="noopener noreferrer" href="https://github.com/mathmentorAI/deltoryx-platform-v1/blob/main/docs/quickstart-integration.md">${t("Guía de integración ↗")}</a></div>
 </section><p class="independent">${t("El comprador elige sus fuentes y su modelo auditor. Usar Gate no otorga ninguna ventaja en la evaluación.")}</p>`;
 }

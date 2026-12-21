@@ -197,21 +197,38 @@ p {
   border: 1px solid #e4daf5;
   background: linear-gradient(108deg, #f6f2fd 4%, #efe7fb 55%, #e1d3fa);
   border-radius: 22px;
-  padding: 46px 4.7%;
+  padding: 38px 4.7%;
 }
 .hero article {
   position: relative;
   z-index: 1;
+  max-width: 52%;
   pointer-events: none;
+}
+.hero h1 {
+  text-wrap: balance;
+}
+.hero h1 span {
+  display: block;
+  color: var(--main);
+}
+.ownership {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  margin-top: 18px;
+  font-size: 13px;
+  font-weight: 550;
+  color: #594770;
 }
 .hero button {
   pointer-events: auto;
 }
 .hero p {
   font-size: 17px;
-  margin: 16px 0 28px;
+  margin: 14px 0 22px;
   color: #554965;
-  max-width: 475px;
+  max-width: 510px;
 }
 .hero > svg {
   position: absolute;
@@ -249,7 +266,55 @@ p {
 .hero .secondary:hover {
   background: white;
 }
-.recent {
+.how-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.how-steps li {
+  padding: 24px;
+}
+.how-steps li + li {
+  border-left: 1px solid var(--line);
+}
+.how-steps h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.how-steps h3 span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--main);
+  background: #efe7fb;
+}
+.how-steps p {
+  margin-top: 14px;
+}
+.how-steps .link {
+  margin: 10px 0 -8px -8px;
+}
+@media (max-width: 760px) {
+  .how-steps {
+    grid-template-columns: 1fr;
+  }
+  .how-steps li {
+    padding: 18px 20px;
+  }
+  .how-steps li + li {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .how-steps p {
+    margin-top: 8px;
+  }
+}
+.how-heading {
   margin: 36px 0 17px;
 }
 .link {
@@ -529,8 +594,8 @@ dialog::backdrop {
     right: -5%;
     width: 47%;
   }
-  .hero p {
-    max-width: 53%;
+  .hero article {
+    max-width: 59%;
   }
   .line {
     grid-template-columns: 1.6fr 1fr 1.2fr 18px;
@@ -589,6 +654,9 @@ dialog::backdrop {
   main {
     margin-top: 22px;
   }
+  .hero article {
+    max-width: 100%;
+  }
   .hero {
     padding: 24px;
   }
@@ -613,7 +681,7 @@ dialog::backdrop {
   .hero .primary svg:last-child {
     display: none;
   }
-  .recent {
+  .how-heading {
     margin: 23px 0 12px;
   }
   h2 {
