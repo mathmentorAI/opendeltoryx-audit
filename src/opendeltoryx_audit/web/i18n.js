@@ -97,8 +97,8 @@ const english = Object.freeze({
   "Todavía no hay auditorías que mostrar.": "No audits to show yet.",
   "Todos los productos de IA hacen promesas.":
     "Every AI product makes promises.",
-  "En un mundo de wrappers, agentes y harnesses de IA, OpenDeltoryx Audit te muestra qué respuestas respaldan tus fuentes, cuáles contradicen y cuáles quedan sin verificar.":
-    "In a world of AI wrappers, agents and harnesses, OpenDeltoryx Audit shows which answers your sources support, which they contradict and which remain unverified.",
+  "En un mundo de wrappers, agentes y harnesses de IA, OpenDeltoryx Audit te permite verificar la calidad de los sistemas de IA según tus propios criterios.":
+    "In a world of AI wrappers, agents and harnesses, OpenDeltoryx Audit lets you verify the quality of AI systems on your own terms.",
   "Nueva auditoría": "New audit",
   "Ver ejemplos": "View examples",
   "Cómo funciona": "How it works",

@@ -317,7 +317,7 @@ function home() {
     t("Compruébalas.") +
     "</span></h1><p>" +
     t(
-      "En un mundo de wrappers, agentes y harnesses de IA, OpenDeltoryx Audit te muestra qué respuestas respaldan tus fuentes, cuáles contradicen y cuáles quedan sin verificar.",
+      "En un mundo de wrappers, agentes y harnesses de IA, OpenDeltoryx Audit te permite verificar la calidad de los sistemas de IA según tus propios criterios.",
     ) +
     '</p><div class="actions">' +
     btn("new", t("Nueva auditoría"), "primary", "plus") +

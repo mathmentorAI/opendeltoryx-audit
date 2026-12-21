@@ -4,7 +4,9 @@
 
 ## Todos los productos de IA hacen promesas. Compruébalas.
 
-Tanto si evalúas un wrapper como un agente o un harness de IA, empieza con una pregunta de tu empresa y los documentos que podía consultar el producto. **OpenDeltoryx Audit** te ayuda a comprobar qué respuestas respaldan tus fuentes, cuáles contradicen y cuáles quedan sin verificar.
+En un mundo de wrappers, agentes y harnesses de IA, **OpenDeltoryx Audit** te permite verificar la calidad de los sistemas de IA según tus propios criterios.
+
+Elige las preguntas que importan a tu empresa, aporta los documentos que tenía a su disposición cada producto y usa tu propio modelo auditor para comparar las respuestas.
 
 **Gratis. En tu equipo. Tus modelos. Tus datos.**
 

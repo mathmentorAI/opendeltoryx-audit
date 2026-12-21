@@ -4,7 +4,9 @@
 
 ## Every AI product makes promises. Verify them.
 
-Whether you are evaluating an AI wrapper, an agent or a harness, bring a question from your business and the documents a vendor's product could consult. **OpenDeltoryx Audit** helps you check which answers the sources support, which they contradict and which remain unverified.
+In a world of AI wrappers, agents and harnesses, **OpenDeltoryx Audit** lets you verify the quality of AI systems on your own terms.
+
+Choose the questions that matter to your business, supply the documents available to each product and use your own auditor model to compare the answers.
 
 **Free. Self-hosted. Your models. Your data.**
 
