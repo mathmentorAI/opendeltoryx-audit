@@ -14,15 +14,19 @@ Elige las preguntas que importan a tu empresa, aporta los documentos que tenía 
 
 ### Cómo funciona
 
-1. **Problema.** Los productos de IA están cambiando el mundo. Pero ¿hasta qué punto podemos confiar en sus respuestas y acciones?
+1. **Problema.** Los productos de IA están cambiando el mundo. Pero ¿hasta qué punto podemos confiar en lo que entienden cuando responden y actúan?
 2. **Solución.** A medida que la IA acelera nuestro trabajo, necesitamos aumentar nuestra capacidad de verificación al mismo ritmo.
 3. **OpenDeltoryx Audit.** Revisa la respuesta de la IA o la acción que propone y comprueba hasta qué punto la respaldan tus fuentes. Abre **Mis auditorías** para consultar el historial o **Comparar** para ver el mismo escenario en varios productos.
 
 Para revisar una acción propuesta, pega la recomendación del agente como respuesta original e incluye entre las fuentes la política o las condiciones que la regulan. Audit comprueba el respaldo documental de la recomendación. No puede ejecutar ni aprobar la acción.
 
-## ¿Cuánto cuesta que los agentes de IA actúen más rápido de lo que puedes verificar?
+### Ejemplos por sector
 
-Pulsa **Ver ejemplos** para elegir un presupuesto ficticio de licencias o uno de los tres casos de MedCalc. Revisa los datos antes de iniciar una auditoría real.
+Abre el menú **Ejemplos** y elige una historia para leerla en su propia página. Hay siete casos repartidos entre Finanzas, Medicina, Legal, Ventas y Atención al cliente. Puedes empezar por una factura con un abono, un contrato modificado, un presupuesto dudoso o una suscripción con datos contradictorios. Medicina incluye tres casos adaptados de MedCalc Verified con las entradas en su idioma original.
+
+Pulsa **Abrir en el auditor** para cargar las fuentes, la pregunta y la respuesta propuesta. Puedes editarlas antes de verificar. El relato queda fuera de las entradas del auditor. Leer una historia no llama al modelo ni genera un veredicto.
+
+## ¿Cuánto cuesta que los agentes de IA actúen más rápido de lo que puedes verificar?
 
 Un agente de IA puede enviar cientos de presupuestos antes de que alguien detecte una tarifa desactualizada. Actualizarla es solo el primer paso. También hay que localizar los presupuestos afectados, rehacerlos y avisar a los clientes.
 
@@ -49,8 +53,10 @@ opendeltoryx-audit
 
 En Windows usa `py -m venv .venv` y activa con `.venv\Scripts\Activate.ps1`. La aplicación abre [127.0.0.1:8765](http://127.0.0.1:8765). Puedes usar `--no-browser` o `--port 8877`.
 
+En la primera visita, la portada reproduce sin sonido la animación del Oryx alado. Usa el botón del vídeo para pausarlo o repetirlo. El navegador guarda en el almacenamiento local un indicador de reproducción y muestra el fotograma final en visitas posteriores. También se omite la reproducción automática si has activado la reducción de movimiento o si el navegador indica que usas el ahorro de datos. El vídeo y la imagen se incluyen en la aplicación.
+
 1. Pulsa el engranaje junto a **Descargar** para abrir **Configurar el auditor**. Elige un modelo compatible e introduce la clave para esta pestaña o configura la variable de entorno antes de iniciar. El nombre del modelo de Google es configurable. Comprueba su disponibilidad en tu cuenta.
-2. Selecciona **Ver ejemplos** o **Nueva auditoría**. Pega cada fuente como texto, la pregunta original y la respuesta. Elige el tipo de dato esperado e indica si el producto se abstuvo.
+2. En **Ejemplos**, elige una historia y pulsa **Abrir en el auditor** para cargar sus datos. Si prefieres usar tu propio material, selecciona **Nueva auditoría** y pega las fuentes, la pregunta original y la respuesta. Revisa el tipo de dato esperado e indica si el producto se abstuvo.
 3. **Verificar con Gate** envía los textos al proveedor configurado. Cada llamada usa un modelo real y puede generar costes. La repetición enlazada está activa por defecto y realiza una segunda verificación nueva. Puedes desactivarla.
 4. Revisa ambas verificaciones, sus evidencias y discrepancias. Guarda el recibo JSON o imprime un PDF. Usa **Auditar otra respuesta** para mantener la pregunta y las fuentes con otro producto. **Comparar** agrupa preguntas, fuentes ordenadas, tipos de dato y perfiles de unidades idénticos. Comprueba el modelo y las repeticiones antes de sacar conclusiones.
 
@@ -81,7 +87,7 @@ Integra Deltoryx Gate para revisar las respuestas antes de entregarlas y mostrar
 
 Audit llama a [Deltoryx Gate 4.0.0](https://github.com/mathmentorAI/deltoryx-gate/tree/a8e95106960a4cd3994d5159d7b46eaaecffb5be) mediante `claimlayer.v4.planner.verify_claim` con planner 50. Gate interpreta la afirmación con un modelo y comprueba la derivación propuesta. Una demostración coherente sigue condicionada a esa interpretación. Revisa los resultados y las alternativas. El historial resume el último intento. Un fallo del proveedor deja la auditoría incompleta. No se asigna una puntuación global ni se autorizan acciones.
 
-La [procedencia de los ejemplos](EXAMPLES.md) documenta el presupuesto ficticio de licencias y las tres entradas adaptadas de MedCalc Verified. Ninguno incluye verificaciones guardadas. La aplicación es solo para evaluación y carece de finalidad clínica. El [diseño archivado](design/OpenDeltoryx-Audit.html) es una maqueta con datos ficticios excluida de la instalación.
+La [procedencia de los ejemplos](EXAMPLES.md) documenta cuatro casos empresariales ficticios y las tres entradas adaptadas de MedCalc Verified. Ninguno incluye verificaciones guardadas. La aplicación es solo para evaluación y carece de finalidad clínica. El [diseño archivado](design/OpenDeltoryx-Audit.html) es una maqueta con datos ficticios excluida de la instalación.
 
 ## Privacidad y distribución
 

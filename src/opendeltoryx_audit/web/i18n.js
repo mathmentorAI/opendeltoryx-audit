@@ -104,8 +104,8 @@ const english = Object.freeze({
   "Cómo funciona": "How it works",
   Problema: "Problem",
   Solución: "Solution",
-  "Los productos de IA están cambiando el mundo. Pero ¿hasta qué punto podemos confiar en sus respuestas y acciones?":
-    "AI products are changing the world. But how much can we trust their answers and actions?",
+  "Los productos de IA están cambiando el mundo. Pero ¿hasta qué punto podemos confiar en lo que entienden cuando responden y actúan?":
+    "AI products are changing the world. But how much can we trust their understanding for answers and actions?",
   "A medida que la IA acelera nuestro trabajo, necesitamos aumentar nuestra capacidad de verificación al mismo ritmo.":
     "As AI speeds up our work, we need to scale verification to keep pace.",
   "Revisa la respuesta de la IA o la acción que propone y comprueba hasta qué punto la respaldan tus fuentes.":

@@ -14,15 +14,19 @@ Choose the questions that matter to your business, supply the documents availabl
 
 ### How it works
 
-1. **Problem.** AI products are changing the world. But how much can we trust their answers and actions?
+1. **Problem.** AI products are changing the world. But how much can we trust their understanding for answers and actions?
 2. **Solution.** As AI speeds up our work, we need to scale verification to keep pace.
 3. **OpenDeltoryx Audit.** Review an AI answer or proposed action and see how well your sources support it. Open **My audits** for the full history or **Compare** to view the same scenario across products.
 
 To review a proposed action, paste the agent’s recommendation as the original answer and include the policy or terms that govern it among your sources. Audit checks the evidence for the recommendation. It cannot execute or approve the action.
 
-## What does it cost when AI agents act faster than you can verify?
+### Examples by sector
 
-Select **View examples** to choose a fictional software quote or one of three MedCalc cases. Review the inputs before starting a live audit.
+Open the **Examples** menu and select a case to read it on its own page. The seven cases are grouped by sector in Finance, Medical, Legal, Sales and Customer support. Start with an unpaid invoice and its credit note, a contract amendment, a questionable sales quote or conflicting subscription records. Medical includes three adapted MedCalc Verified inputs in their original language.
+
+Choose **Open in auditor** to load the sources, question and proposed answer. You can edit them before verification. Only the audit inputs go into the wizard. Reading a story does not call the model or generate a verdict.
+
+## What does it cost when AI agents act faster than you can verify?
 
 An AI agent can send hundreds of quotes before anyone spots an outdated price. Updating the price is only the first step. Someone must also find the affected quotes, reissue them and notify customers.
 
@@ -49,8 +53,10 @@ opendeltoryx-audit
 
 On Windows use `py -m venv .venv` and activate with `.venv\Scripts\Activate.ps1`. The app opens at [127.0.0.1:8765](http://127.0.0.1:8765). Use `--no-browser` or `--port 8877` as needed.
 
+The homepage plays the winged Oryx animation silently on your first visit. Use the button on the video to pause or replay it. The browser stores a playback flag in local storage and shows the final frame on later visits. Reduced motion and supported data-saving settings also skip autoplay. The video and still image ship with the app.
+
 1. Select the gear next to **Download** to open **Auditor settings**. Choose a compatible model and enter your key for this tab, or set the corresponding environment variable before launch. The Google model name is a configurable starting value. Check availability in your account.
-2. Select **View examples** or **New audit**. Paste each source as text, the original question and the response. Choose the expected value type and indicate if the product abstained.
+2. In **Examples**, choose a story and select **Open in auditor** to load its inputs. To use your own material, select **New audit** and paste the sources, original question and answer. Review the expected value type and indicate whether the product abstained.
 3. **Verify with Gate** sends the inputs to your configured provider. Each call uses a real model and may incur costs. Linked repetition is enabled by default and makes a second fresh verification. You can turn it off.
 4. Inspect both checks, their evidence and any disagreement. Save the JSON receipt or print a PDF. Use **Audit another answer** to preserve the same question and sources for a different product. **Compare** groups identical questions, ordered sources, value types and unit profiles. Check model and repetition settings before drawing conclusions.
 
@@ -81,7 +87,7 @@ Integrate Deltoryx Gate to check answers before delivery and show customers how 
 
 Audit calls [Deltoryx Gate 4.0.0](https://github.com/mathmentorAI/deltoryx-gate/tree/a8e95106960a4cd3994d5159d7b46eaaecffb5be) through `claimlayer.v4.planner.verify_claim` with planner 50. Gate interprets the claim using a model and checks the proposed derivation. A coherent proof remains conditional on that interpretation. Review every result, including any proposed alternative. The history label summarizes the last attempt. A failed provider call leaves the audit incomplete. There is no global score or authorization to act.
 
-[Example provenance](EXAMPLES.md) covers the fictional software quote and three adapted MedCalc Verified inputs. They contain no stored verification output. This tool is for evaluation only and has no clinical purpose. The [archived design](design/OpenDeltoryx-Audit.html) is a static mockup with fictional data, excluded from the installed app.
+[Example provenance](EXAMPLES.md) covers four fictional business cases and three adapted MedCalc Verified inputs. They contain no stored verification output. This tool is for evaluation only and has no clinical purpose. The [archived design](design/OpenDeltoryx-Audit.html) is a static mockup with fictional data, excluded from the installed app.
 
 ## Privacy and distribution
 

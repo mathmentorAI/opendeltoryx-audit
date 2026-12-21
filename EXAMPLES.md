@@ -1,8 +1,10 @@
 # Example provenance
 
-## Sales quote
+## Business stories
 
-The editable software order is a fictional example, separate from the benchmark. Its illustrative arithmetic on the home page is not a Gate verdict. Submitting the form requests a fresh verification. The cost calculator uses independent hypothetical assumptions.
+The Examples menu links to individual stories, including fictional training situations. Finance links a credit note to an invoice. Legal checks the scope and date of an amendment to a fictional contract. Sales reviews a licence quote. Customer support compares a renewal notice with a subscription record. The figures, business rules and contract wording are illustrative.
+
+The story, commentary and follow-up question remain separate from the editable sources, objective and claim. Opening an example makes no inference request. Submitting the form requests a fresh verification. The cost calculator runs independently using hypothetical assumptions.
 
 ## MedCalc Verified
 

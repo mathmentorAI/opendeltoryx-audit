@@ -193,33 +193,40 @@ function settings() {
   update();
 }
 function render() {
-  $("bar").innerHTML =
+  (($("bar").innerHTML =
     btn("home", logo + "OpenDeltoryx<span>Audit</span>", "brand") +
     "<nav>" +
     btn(
       "home",
       t("Auditorías"),
-      page !== "makers" && page !== "compare" ? "active" : "",
+      !["makers", "compare", "examples"].includes(page) ? "active" : "",
       "audit",
     ) +
+    btn(
+      "examples",
+      t("Ejemplos"),
+      page === "examples" ? "active" : "",
+      "folder",
+    )),
     btn(
       "compare",
       t("Comparar"),
       page === "compare" ? "active" : "",
       "compare",
     ) +
-    btn(
-      "makers",
-      t("Para fabricantes"),
-      page === "makers" ? "active" : "",
-      "shield",
-    ) +
-    '</nav><div class="actions right">' +
-    `<button data-a="settings" class="icon" title="${t("Configurar el auditor")}" aria-label="${t("Configurar el auditor")}">${icon("gear")}</button>` +
-    `<a class="download" href="https://github.com/mathmentorAI/opendeltoryx-audit/archive/refs/heads/main.zip" rel="noreferrer">${icon("export", 16)}${t("Descargar")}</a>` +
-    "</div>";
+      btn(
+        "makers",
+        t("Para fabricantes"),
+        page === "makers" ? "active" : "",
+        "shield",
+      ) +
+      '</nav><div class="actions right">' +
+      `<button data-a="settings" class="icon" title="${t("Configurar el auditor")}" aria-label="${t("Configurar el auditor")}">${icon("gear")}</button>` +
+      `<a class="download" href="https://github.com/mathmentorAI/opendeltoryx-audit/archive/refs/heads/main.zip" rel="noreferrer">${icon("export", 16)}${t("Descargar")}</a>` +
+      "</div>");
   $("app").innerHTML = {
     home,
+    examples: storyPage,
     wizard,
     history: historyView,
     detail,
@@ -227,9 +234,15 @@ function render() {
     makers,
     waiting,
   }[page]();
-  if (page === "home") setupRecovery();
+  if (page === "home") {
+    setupRecovery();
+    setupFlight();
+  }
 }
 function go(next) {
+  if (next !== "examples" && location.hash.startsWith("#examples")) {
+    history.pushState(null, "", location.pathname + location.search);
+  }
   page = next;
   render();
   window.scrollTo(0, 0);
@@ -273,7 +286,7 @@ function howItWorks() {
     [
       t("Problema"),
       t(
-        "Los productos de IA están cambiando el mundo. Pero ¿hasta qué punto podemos confiar en sus respuestas y acciones?",
+        "Los productos de IA están cambiando el mundo. Pero ¿hasta qué punto podemos confiar en lo que entienden cuando responden y actúan?",
       ),
     ],
     [
@@ -300,13 +313,48 @@ function howItWorks() {
           ([title, text], i) => `<li>
         <h3><span aria-hidden="true">${i + 1}</span>${title}</h3>
         <p>${text}</p>
-        ${i === 2 ? btn("examples", t("Ver ejemplos"), "link", "", "arrow") : ""}
+        ${i === 2 ? btn("examples", t("Ejemplos"), "link", "", "arrow") : ""}
       </li>`,
         )
         .join("")}
     </ol>
   </section>`;
 }
+function setupFlight() {
+  const film = document.querySelector(".flight video");
+  const button = document.querySelector(".flight-control");
+  const seen = "audit.oryx.seen";
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  function update() {
+    const playing = !film.paused && !film.ended;
+    const label = playing
+      ? bilingual("Pausar animación", "Pause animation")
+      : bilingual("Reproducir animación", "Play animation");
+    button.title = label;
+    button.setAttribute("aria-label", label);
+    button.innerHTML = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="${playing ? "M4 2h3v12H4zM9 2h3v12H9z" : "M4 2l10 6-10 6z"}"/></svg>`;
+    film.parentElement.classList.toggle("finished", film.ended || !film.currentTime && !playing);
+  }
+  function play() {
+    if (!film.src) film.src = "/assets/oryx.mp4";
+    film.muted = true;
+    film.play().catch(update);
+  }
+  button.onclick = () => film.paused ? play() : film.pause();
+  film.onpause = film.onended = film.onplay = update;
+  film.onplaying = () => {
+    try { localStorage.setItem(seen, "1"); } catch {}
+  };
+  film.onerror = () => {
+    film.hidden = button.hidden = true;
+    film.parentElement.classList.add("finished");
+  };
+  update();
+  let first = true;
+  try { first = !localStorage.getItem(seen); } catch {}
+  if (first && !motion.matches && !navigator.connection?.saveData) play();
+}
+
 function home() {
   return (
     '<section class="hero">' +
@@ -321,7 +369,7 @@ function home() {
     ) +
     '</p><div class="actions">' +
     btn("new", t("Nueva auditoría"), "primary", "plus") +
-    btn("examples", t("Ver ejemplos"), "secondary", "folder") +
+    btn("examples", t("Ejemplos"), "secondary", "folder") +
     '</div><div class="ownership">' +
     icon("shield", 16) +
     t("Gratis. En tu equipo. Tus modelos. Tus datos.") +
@@ -334,31 +382,6 @@ function home() {
     '<p class="tiny">' +
     t(
       "El historial se guarda en tu equipo. Si eliges un modelo externo, su proveedor recibirá los textos. Revisa las evidencias antes de decidir.",
-    ) +
-    "</p>"
-  );
-}
-function examples() {
-  return (
-    '<div class="panel">' +
-    cfg.examples
-      .map((x, i) =>
-        btn(
-          "example:" + i,
-          '<span class="wrap">' +
-            esc(t(x.title)) +
-            "</span><small>" +
-            t("Fila ") +
-            x.row +
-            "</small>" +
-            icon("next"),
-          "sample",
-        ),
-      )
-      .join("") +
-    '</div><p class="tiny">' +
-    t(
-      "Ejemplos adaptados de los ensayos de MedCalc Verified. Las fuentes se han abreviado. Se carga solo la entrada, sin veredictos previos. Uso técnico, sin finalidad clínica.",
     ) +
     "</p>"
   );
@@ -875,29 +898,14 @@ document.addEventListener("click", async (e) => {
     }
     if (a === "close") $("modal").close();
     if (a === "new") start();
-    if (a === "quote") {
+    if (a === "examples") dialog(t("Ejemplos"), storyMenu());
+    if (act === "story") {
       $("modal").close();
-      start(quoteExample());
+      openStory(id);
     }
-    if (a === "examples")
-      dialog(
-        t("Ejemplos"),
-        '<div class="panel">' +
-          btn(
-            "quote",
-            t("Presupuesto de licencias") +
-              "<small>" +
-              t("Ficticio") +
-              "</small>" +
-              icon("next"),
-            "sample",
-          ) +
-          '</div><h3 class="spaced">MedCalc-Bench Verified</h3>' +
-          examples(),
-      );
-    if (act === "example") {
-      $("modal").close();
-      start(cfg.examples[id]);
+    if (act === "try") {
+      const story = caseLibrary().find((item) => item.id === id);
+      if (story) start(story.input);
     }
     if (a === "more") {
       form.sources.push("");
@@ -986,7 +994,14 @@ async function init() {
       (x) => cfg.providers[x].ready && x !== "Servidor propio",
     ) || "Google Gemini";
   prefs.model = cfg.providers[prefs.provider].model;
+  if (location.hash.startsWith("#examples")) page = "examples";
   render();
+  window.addEventListener("hashchange", () => {
+    if (busy) return;
+    if (location.hash.startsWith("#examples")) {
+      go("examples");
+    } else if (page === "examples") go("home");
+  });
 }
 init().catch(() => {
   $("app").textContent = t(
